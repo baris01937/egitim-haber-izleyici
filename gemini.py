@@ -20,7 +20,7 @@ def enabled() -> bool:
     return bool(os.environ.get("GEMINI_API_KEY"))
 
 
-def _req(path: str, body: dict | None = None, timeout: int = 90) -> dict:
+def _req(path: str, body: dict | None = None, timeout: int = 240) -> dict:
     key = os.environ["GEMINI_API_KEY"]
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(f"{API}/{path}", data=data,
@@ -33,8 +33,20 @@ def _req(path: str, body: dict | None = None, timeout: int = 90) -> dict:
             if e.code in (429, 500, 503) and attempt < 3:  # hız limiti / geçici hata: bekle, tekrar dene
                 time.sleep(20 * (attempt + 1))
                 continue
-            raise RuntimeError(f"Gemini HTTP {e.code}: {e.read()[:300]!r}") from None
+            raise GeminiHTTPError(e.code, e.read()[:400]) from None
+        except (TimeoutError, urllib.error.URLError) as e:  # yavaş yanıt / ağ hatası: tekrar dene
+            if attempt < 3:
+                print(f"  Gemini zaman aşımı/ağ hatası ({e}); tekrar deneniyor...")
+                time.sleep(5)
+                continue
+            raise RuntimeError(f"Gemini yanıt vermedi: {e}") from None
     raise RuntimeError("Gemini yanıt vermedi")
+
+
+class GeminiHTTPError(RuntimeError):
+    def __init__(self, code: int, body: bytes):
+        super().__init__(f"Gemini HTTP {code}: {body!r}")
+        self.code = code
 
 
 def model() -> str:
@@ -63,12 +75,21 @@ def model() -> str:
 
 
 def ask_json(prompt: str, schema: dict) -> dict:
-    body = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json",
-                             "responseSchema": schema},
-    }
-    r = _req(f"models/{model()}:generateContent", body)
+    m = model()
+    gen = {"temperature": 0.3, "responseMimeType": "application/json", "responseSchema": schema}
+    # Düşünen modellerde düşünmeyi kıs: hem hızlı hem ücretsiz kotayı az harcar.
+    # Model bu ayarı tanımazsa (HTTP 400) ayarsız tekrar denenir.
+    thinking = [{"thinkingLevel": "low"}, {"thinkingBudget": 512}, None]
+    for t in thinking:
+        body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {**gen, **({"thinkingConfig": t} if t else {})}}
+        try:
+            r = _req(f"models/{m}:generateContent", body)
+            break
+        except GeminiHTTPError as e:
+            if e.code != 400 or t is None:
+                raise
+            print(f"  thinkingConfig {t} desteklenmiyor, başka ayarla deneniyor")
     text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
     return json.loads(text)
 
