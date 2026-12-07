@@ -2,7 +2,7 @@ name: Haber izleyici
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # her 10 dakikada bir (GitHub birkaç dakika geciktirebilir)
+    - cron: "7,17,27,37,47,57 * * * *"   # 10 dakikada bir; saat başı yoğunluğundan kaçmak için yuvarlak olmayan dakikalar
   workflow_dispatch:           # elle çalıştırmak için
 
 permissions:
