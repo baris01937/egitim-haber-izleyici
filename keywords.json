@@ -1,0 +1,29 @@
+{
+  "_aciklama": "Puanlama: başlıkta geçen her 'yuksek' kelime +3, 'orta' +1, 'dislama' -5. Toplam puan 'esik' değerine eşit veya büyükse Telegram'a bildirilir. Büyük/küçük harf ve Türkçe karakter farkı önemsizdir (ö=o, ş=s ...). Kelimeler başlangıçtan eşleşir: 'sınav' -> 'sınavları' da tutar.",
+  "esik": 4,
+  "yuksek": [
+    "LGS", "YKS", "TYT", "AYT", "YDT", "MSÜ",
+    "bursluluk", "İOKBS", "PYBS", "merkezi sınav", "merkezî sınav",
+    "karne", "ara tatil", "yarıyıl", "sömestr", "okulların açıl", "çalışma takvimi",
+    "öğretim programı", "müfredat", "Maarif Modeli",
+    "ortak yazılı", "ortak sınav", "telafi", "nakil",
+    "Ortaöğretim Kurumlarına İlişkin Yönetmelik",
+    "Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği"
+  ],
+  "orta": [
+    "sınav takvimi", "sınav sonuç", "sonuçları açıklandı", "kılavuz", "kayıt", "tercih",
+    "örnek soru", "soru kitapçığı", "cevap anahtarı", "konu-soru dağılım",
+    "öğrenci", "veli", "lise", "ortaokul", "ilkokul", "matematik", "ders kitab", "kazanım",
+    "eğitim öğretim yılı", "yönetmelik", "Millî Eğitim Bakanlığı", "Milli Eğitim Bakanlığı"
+  ],
+  "dislama": [
+    "TUS", "DUS", "EUS", "STS", "YDUS", "İcra", "Kaymakamlık", "ALES", "e-YDS", "YDS", "e-YDTS", "e-TEP",
+    "Sayıştay", "Denetçi", "Uzman Yardımcı", "Müfettiş",
+    "rektör", "sözleşmeli personel", "bilişim personeli", "personel alımı",
+    "Üniversitesi Lisansüstü", "Ana Yönetmeliği", "Önlisans ve Lisans Eğitim",
+    "İl Millî Eğitim Müdürlüğü", "İl Milli Eğitim Müdürlüğü", "İlçe Millî Eğitim", "Açık Öğretim", "Açıköğretim",
+    "sempozyum", "ziyaret", "tören", "heyet", "konferans", "sergi", "şenliği", "yarışma",
+    "toplantı", "gerçekleştirildi", "e-bülten",
+    "Yönetici Yetiştirme", "Motorlu Taşıt", "sürücü kursiyer", "bütçe", "Eğitim Teknolojileri Zirvesi"
+  ]
+}
