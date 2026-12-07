@@ -13,34 +13,12 @@ import urllib.error
 import urllib.request
 
 API = "https://generativelanguage.googleapis.com/v1beta"
-_model_cache: str | None = None
+_models_cache: list[str] | None = None
+_working: str | None = None  # bu çalışmada yanıt veren model
 
 
 def enabled() -> bool:
     return bool(os.environ.get("GEMINI_API_KEY"))
-
-
-def _req(path: str, body: dict | None = None, timeout: int = 240) -> dict:
-    key = os.environ["GEMINI_API_KEY"]
-    data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(f"{API}/{path}", data=data,
-                                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return json.loads(r.read())
-        except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 503) and attempt < 3:  # hız limiti / geçici hata: bekle, tekrar dene
-                time.sleep(20 * (attempt + 1))
-                continue
-            raise GeminiHTTPError(e.code, e.read()[:400]) from None
-        except (TimeoutError, urllib.error.URLError) as e:  # yavaş yanıt / ağ hatası: tekrar dene
-            if attempt < 3:
-                print(f"  Gemini zaman aşımı/ağ hatası ({e}); tekrar deneniyor...")
-                time.sleep(5)
-                continue
-            raise RuntimeError(f"Gemini yanıt vermedi: {e}") from None
-    raise RuntimeError("Gemini yanıt vermedi")
 
 
 class GeminiHTTPError(RuntimeError):
@@ -49,49 +27,91 @@ class GeminiHTTPError(RuntimeError):
         self.code = code
 
 
-def model() -> str:
-    """En yeni kararlı 'flash' modelini seç (lite / önizleme / ses / görsel modelleri hariç)."""
-    global _model_cache
-    if _model_cache:
-        return _model_cache
-    if os.environ.get("GEMINI_MODEL"):
-        _model_cache = os.environ["GEMINI_MODEL"]
-        return _model_cache
-    names = []
-    for m in _req("models?pageSize=200").get("models", []):
-        n = m["name"].removeprefix("models/")
-        if "generateContent" not in m.get("supportedGenerationMethods", []):
+class GeminiBusy(RuntimeError):
+    """Model yoğun / zaman aşımı: başka modele geçilmeli."""
+
+
+def _req(path: str, body: dict | None = None, timeout: int = 120, tries: int = 2) -> dict:
+    key = os.environ["GEMINI_API_KEY"]
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(f"{API}/{path}", data=data,
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    last = ""
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 503, 504):  # hız limiti / yoğunluk
+                last = f"HTTP {e.code}"
+                if attempt < tries - 1:
+                    time.sleep(10)
+                continue
+            raise GeminiHTTPError(e.code, e.read()[:400]) from None
+        except (TimeoutError, urllib.error.URLError) as e:
+            last = f"zaman aşımı/ağ: {e}"
             continue
-        if "flash" not in n or re.search(r"lite|tts|image|audio|live|thinking|embedding|exp|preview|latest", n):
+    raise GeminiBusy(last)
+
+
+def models() -> list[str]:
+    """Denenecek modeller: önce en yeni kararlı 'flash'lar, sonra 'flash-lite'lar (yedek)."""
+    global _models_cache
+    if _models_cache:
+        return _models_cache
+    if os.environ.get("GEMINI_MODEL"):
+        _models_cache = [os.environ["GEMINI_MODEL"]]
+        return _models_cache
+    flash, lite = [], []
+    for m in _req("models?pageSize=200", timeout=30, tries=3).get("models", []):
+        n = m["name"].removeprefix("models/")
+        if "generateContent" not in m.get("supportedGenerationMethods", []) or "flash" not in n:
+            continue
+        if re.search(r"tts|image|audio|live|thinking|embedding|exp|preview|latest", n):
             continue
         v = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
         if v:
-            names.append((float(v.group(1)), -len(n), n))
-    if not names:
-        raise RuntimeError("Uygun Gemini flash modeli bulunamadı; GEMINI_MODEL ile elle belirt.")
-    _model_cache = max(names)[2]
-    print(f"Gemini modeli: {_model_cache}")
-    return _model_cache
+            (lite if "lite" in n else flash).append((float(v.group(1)), -len(n), n))
+    _models_cache = [n for *_, n in sorted(flash, reverse=True)[:3]] + [n for *_, n in sorted(lite, reverse=True)[:2]]
+    if not _models_cache:
+        raise RuntimeError("Uygun Gemini modeli bulunamadı; GEMINI_MODEL ile elle belirt.")
+    print(f"Gemini modelleri (sırayla denenecek): {', '.join(_models_cache)}")
+    return _models_cache
 
 
-def ask_json(prompt: str, schema: dict) -> dict:
-    m = model()
-    gen = {"temperature": 0.3, "responseMimeType": "application/json", "responseSchema": schema}
-    # Düşünen modellerde düşünmeyi kıs: hem hızlı hem ücretsiz kotayı az harcar.
-    # Model bu ayarı tanımazsa (HTTP 400) ayarsız tekrar denenir.
-    thinking = [{"thinkingLevel": "low"}, {"thinkingBudget": 512}, None]
-    for t in thinking:
+def _call(m: str, prompt: str, gen: dict) -> dict:
+    # Düşünen modellerde düşünmeyi kıs (hızlı + kotayı az harcar). Ayar tanınmazsa (HTTP 400) ayarsız dene.
+    for t in ({"thinkingLevel": "low"}, {"thinkingBudget": 512}, None):
         body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
                 "generationConfig": {**gen, **({"thinkingConfig": t} if t else {})}}
         try:
-            r = _req(f"models/{m}:generateContent", body)
-            break
+            return _req(f"models/{m}:generateContent", body)
         except GeminiHTTPError as e:
             if e.code != 400 or t is None:
                 raise
-            print(f"  thinkingConfig {t} desteklenmiyor, başka ayarla deneniyor")
-    text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
-    return json.loads(text)
+    raise RuntimeError("ulaşılamaz")
+
+
+def ask_json(prompt: str, schema: dict) -> dict:
+    global _working
+    gen = {"temperature": 0.3, "responseMimeType": "application/json", "responseSchema": schema}
+    sira = models()
+    if _working in sira:  # önce bu çalışmada yanıt vermiş modeli dene
+        sira = [_working] + [x for x in sira if x != _working]
+    hatalar = []
+    for m in sira:
+        try:
+            r = _call(m, prompt, gen)
+        except (GeminiBusy, GeminiHTTPError) as e:
+            print(f"  {m} kullanılamadı ({str(e)[:120]}); sıradaki model deneniyor")
+            hatalar.append(f"{m}: {str(e)[:80]}")
+            continue
+        if _working != m:
+            print(f"  Kullanılan Gemini modeli: {m}")
+        _working = m
+        text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
+        return json.loads(text)
+    raise RuntimeError("Hiçbir Gemini modeli yanıt vermedi: " + " | ".join(hatalar))
 
 
 # ---------------------------------------------------------------- görevler
