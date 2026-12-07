@@ -44,7 +44,6 @@
   "https://odsgm.meb.gov.tr/www/turkiyenin-pisa-performansi-degisim-donusum-ve-gelisim-konulu-sempozyum-ankarada-gerceklestirildi/icerik/1785",
   "https://odsgm.meb.gov.tr/www/turkiyenin-pisa-basarisi-duzenlenen-sempozyumda-ele-alindi/icerik/1784",
   "https://odsgm.meb.gov.tr/www/genel-mudurumuz-agri-iline-calisma-ziyareti-gerceklestirdi/icerik/1783",
-  "https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinava-yonelik-ornek-sorular-yayimlandi/icerik/1782",
   "https://odsgm.meb.gov.tr/www/sinif-ici-olcme-ve-degerlendirme-egitici-egitimi-kurslari-basladi/icerik/1781",
   "https://odsgm.meb.gov.tr/www/ulke-geneli-1-donem-1-ortak-yazili-mazeret-sinavlari-es-zamanli-olarak-gerceklestirildi/icerik/1780",
   "https://odsgm.meb.gov.tr/www/sinif-ici-olcme-ve-degerlendirme-etkinlikleri-kilavuz-kitaplari-yayimlandi/icerik/1778",
@@ -647,7 +646,8 @@
   "https://www.yok.gov.tr/tr/news/kuresel-yuksekogretim-bulusmasi-ilk-kez-turkiyede-c24xp",
   "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulunun-onerisiyle-hayata-gecirilen-universite-hastaneleri-koordinasyon-komitesi-cumhurbaskani-karari-ile-kuruldu-AZSlR",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261208-1.htm",
-  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261208-2.htm"
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261208-2.htm",
+  "odsgm.meb.gov.tr/icerik/1782"
  ],
  "fails": {
   "MEB": 0,
@@ -663,5 +663,14 @@
   "YÖK",
   "Resmî Gazete"
  ],
- "kuyruk": []
+ "kuyruk": [],
+ "istatistik": {
+  "tarih": "2026-12-08",
+  "kontrol": 1,
+  "yeni": 1,
+  "video": 1,
+  "ozet": 0,
+  "hata": 0,
+  "kaynak_hata": 0
+ }
 }
