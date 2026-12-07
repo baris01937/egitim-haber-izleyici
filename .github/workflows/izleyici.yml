@@ -3,7 +3,12 @@ name: Haber izleyici
 on:
   schedule:
     - cron: "7,17,27,37,47,57 * * * *"   # 10 dakikada bir; saat başı yoğunluğundan kaçmak için yuvarlak olmayan dakikalar
-  workflow_dispatch:           # elle çalıştırmak için
+  workflow_dispatch:           # elle çalıştırmak için (cron-job.org da bunu kullanır)
+    inputs:
+      test_url:
+        description: "Test: bu haber linkini hiç görülmemiş say (boş bırakılırsa normal çalışma)"
+        required: false
+        default: ""
 
 permissions:
   contents: write              # görülen haberler listesini (state/seen.json) depoya kaydetmek için
@@ -42,6 +47,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PYTHONUNBUFFERED: "1"
+          TEST_URL: ${{ inputs.test_url }}
         run: .venv/bin/python watcher.py
 
       - name: Görülen haberleri kaydet
