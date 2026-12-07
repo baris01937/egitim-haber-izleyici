@@ -27,8 +27,10 @@ ROOT = Path(__file__).resolve().parent
 STATE_FILE = ROOT / "state" / "seen.json"
 KEYWORDS_FILE = ROOT / "keywords.json"
 MAX_SEEN = 5000
-FAIL_ALERT_AFTER = 6
-MAX_PER_RUN = 3  # bir çalışmada Gemini'ye gönderilecek en fazla haber  # bir kaynak art arda bu kadar kez hata verirse Telegram'a uyarı
+FAIL_ALERT_AFTER = 6    # bir kaynak art arda bu kadar kez hata verirse Telegram'a uyarı
+MAX_PER_RUN = 3         # bir çalışmada en fazla kaç haber için video/özet hazırlanır
+SURE_BUTCESI = 18 * 60  # sn; bu süre dolunca kuyrukta kalan haberler sonraki çalışmaya kalır
+ON_ELEME_PUAN = 5       # Gemini'nin başlığa verdiği ön puan bu ve üstüyse haber tam incelenir
 UA = "Mozilla/5.0 (compatible; egitim-haber-izleyici/1.0)"
 TZ_TR = dt.timezone(dt.timedelta(hours=3))
 
@@ -229,7 +231,17 @@ def run_test() -> int:
     return 1 if bad else 0
 
 
+def news_key(url: str) -> str:
+    """Aynı haberin farklı linklerini tek anahtara indir.
+    Ör. ÖDSGM aynı haberi hem .../icerik/1794 hem .../icerik/1794/tr (farklı slug) ile yayınlıyor."""
+    m = re.match(r"https?://(?:www\.)?([^/]+)/.*?/(haber|duyuru|icerik)/(\d+)", url)
+    if m:
+        return f"{m.group(1)}/{m.group(2)}/{m.group(3)}"
+    return re.sub(r"(/tr)?/?$", "", url.split("#")[0])
+
+
 def run() -> None:
+    t0 = time.monotonic()
     kw = load_keywords()
     threshold = kw[0]
     aday_esik = json.loads(KEYWORDS_FILE.read_text(encoding="utf-8")).get("aday_esik", 1)
@@ -239,9 +251,10 @@ def run() -> None:
     state.setdefault("seeded", [])
     state.setdefault("kuyruk", [])
     first_run = not state["seen"]
-    seen = set(state["seen"])
+    seen = {news_key(u) for u in state["seen"]}
     now = dt.datetime.now(TZ_TR).strftime("%d.%m.%Y %H:%M")
     notified = new_total = 0
+    yeni: list[dict] = []
 
     for name, fn in SOURCES.items():
         try:
@@ -259,29 +272,16 @@ def run() -> None:
             continue
 
         for it in items:
-            if it["url"] in seen:
+            k = news_key(it["url"])
+            if k in seen:
                 continue
-            seen.add(it["url"])
-            state["seen"].append(it["url"])
+            seen.add(k)
+            state["seen"].append(k)
             new_total += 1
             s, hits = score(it["title"], kw)
             print(f"  yeni [{s:+d}] {name}: {it['title'][:110]}")
-            if seeding:
-                continue
-            if ai:  # Faz 2: Gemini'ye gidecek adaylar kuyruğa
-                if s >= aday_esik:
-                    state["kuyruk"].append({"kaynak": name, "title": it["title"], "url": it["url"],
-                                            "score": s, "hits": hits})
-                continue
-            if s < threshold:
-                continue
-            notified += 1
-            tg_send(
-                f"📢 <b>{esc(name)}</b> · puan {s}\n\n"
-                f"<b>{esc(it['title'])}</b>\n\n"
-                f"🔑 {esc(', '.join(h for h in hits if not h.startswith('-')))}\n"
-                f"🔗 {esc(it['url'])}"
-            )
+            if not seeding:
+                yeni.append({"kaynak": name, "title": it["title"], "url": it["url"], "score": s, "hits": hits})
         if seeding:
             state["seeded"].append(name)
             print(f"  {name}: ilk okuma, mevcut haberler bildirimsiz kaydedildi.")
@@ -290,19 +290,45 @@ def run() -> None:
         print(f"İlk çalışma: {new_total} mevcut haber 'görüldü' olarak kaydedildi, bildirim gönderilmedi.")
         tg_send(f"✅ Eğitim haber izleyicisi kuruldu ({now}). {new_total} mevcut haber kaydedildi; "
                 f"bundan sonra çıkan önemli haberler buraya gelecek.")
+
+    if not ai:  # Gemini anahtarı yoksa: Faz 1 usulü anahtar kelime bildirimi
+        for it in yeni:
+            if it["score"] >= threshold:
+                notified += 1
+                tg_send(f"📢 <b>{esc(it['kaynak'])}</b> · puan {it['score']}\n\n<b>{esc(it['title'])}</b>\n\n"
+                        f"🔑 {esc(', '.join(h for h in it['hits'] if not h.startswith('-')))}\n🔗 {esc(it['url'])}")
+    elif yeni:
+        # Açıkça alakasız olanlar (yalnızca dışlama kelimesi taşıyanlar) hariç TÜM yeni başlıklar Gemini'ye sorulur.
+        adaylar = [it for it in yeni if it["score"] > -5]
+        atlanan = len(yeni) - len(adaylar)
+        if atlanan:
+            print(f"  {atlanan} haber dışlama kelimesi nedeniyle Gemini'ye sorulmadı.")
+        try:
+            puanlar = gemini.triage(adaylar) if adaylar else {}
+            for i, it in enumerate(adaylar):
+                p = puanlar.get(i, 0)
+                print(f"  ön eleme [{p}/10] {it['kaynak']}: {it['title'][:100]}")
+                if p >= ON_ELEME_PUAN:
+                    state["kuyruk"].append({**it, "on_puan": p})
+        except Exception as e:  # Gemini hiç yanıt vermezse anahtar kelimeye geri dön: haber kaybolmasın
+            print(f"  Ön eleme yapılamadı ({e}); anahtar kelime puanına göre devam ediliyor.")
+            state["kuyruk"].extend(it for it in adaylar if it["score"] >= aday_esik)
+
     if ai and state["kuyruk"]:
         import pipeline
         save_state(state)
-        for _ in range(min(MAX_PER_RUN, len(state["kuyruk"]))):
+        islenen = 0
+        while state["kuyruk"] and islenen < MAX_PER_RUN and time.monotonic() - t0 < SURE_BUTCESI:
             item = state["kuyruk"].pop(0)
             sonuc = pipeline.safe_handle(item)
+            islenen += 1
             print(f"  -> {sonuc}")
             if sonuc.startswith(("video", "özet")):
                 notified += 1
             save_state(state)
         if state["kuyruk"]:
             print(f"  Kuyrukta {len(state['kuyruk'])} haber kaldı; sonraki çalışmada işlenecek.")
-    print(f"{now} - yeni: {new_total}, bildirilen: {notified}")
+    print(f"{now} - yeni: {new_total}, bildirilen: {notified}, süre: {int(time.monotonic() - t0)} sn")
     save_state(state)
 
 

@@ -86,10 +86,11 @@ def handle(item: dict, force_video: bool = False) -> str:
     import video  # edge-tts / hyperframes yalnızca video gerektiğinde yüklensin
     tarih = dt.datetime.now(TZ_TR).strftime("%d.%m.%Y")
     workdir = ROOT / "out" / re.sub(r"\W+", "-", title.lower())[:50]
-    mp4 = video.make_video(a, kaynak, tarih, workdir)
+    mp4 = video.make_video(a, kaynak, url, tarih, workdir)
     (workdir / "senaryo.json").write_text(json.dumps({"haber": item, "analiz": a, "kontrol": k},
                                                      ensure_ascii=False, indent=1), encoding="utf-8")
-    senaryo_txt = "\n".join([a["kanca"], *[m["metin"] for m in a["maddeler"]], a["kapanis"]])
+    senaryo_txt = "\n".join([a["kanca"], *[m["metin"] for m in a["maddeler"]], a["kapanis"],
+                             f"Ayrıntılara {video.site_of(url, kaynak)} adresinden ulaşabilirsiniz."])
     caption = head + uyari + f"\n\n🎙️ <i>{esc(senaryo_txt)}</i>"
     if len(caption) > 1024:  # Telegram açıklama sınırı: senaryoyu ayrı mesajla gönder
         caption = head + uyari

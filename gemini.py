@@ -134,25 +134,31 @@ ANALIZ_SEMA = {
                 "required": ["ekran", "metin"],
             },
         },
-        "kapanis": {"type": "STRING", "description": "Kısa kapanış cümlesi, en fazla 14 kelime"},
+        "kapanis": {"type": "STRING", "description": "Velilere kısa tavsiye/hatırlatma, en fazla 14 kelime, site adresi içermez"},
     },
     "required": ["puan", "neden", "ozet", "baslik", "kanca", "maddeler", "kapanis"],
 }
 
-ANALIZ_PROMPT = """Sen "Matematikle Barış" adlı, ortaokul ve lise öğrencilerine yönelik bir eğitim hesabının içerik editörüsün.
+ANALIZ_PROMPT = """Sen "Matematikle Barış" adlı eğitim hesabının içerik editörüsün. Bu hesap, resmi eğitim haberlerini
+VELİLERE sade ve güvenilir bir dille aktaran kısa videolar paylaşıyor.
 Aşağıda resmi bir kurumun ({kaynak}) yayımladığı bir haber/duyuru var.
 
-1) Bu haberin ortaokul-lise öğrencileri ve velileri için önemini 1-10 arası puanla.
-   9-10: LGS/YKS tarihleri, sonuçlar, tatil/karne tarihleri, sınav sistemi veya müfredat değişikliği gibi doğrudan etkileyen gelişmeler.
-   5-8: Faydalı ama acil olmayan bilgiler (örnek sorular, kılavuzlar, başvuru hatırlatmaları).
-   1-4: Protokol, ziyaret, tören, personel, üniversite iç yönetmeliği gibi öğrenciyi doğrudan ilgilendirmeyen haberler.
+1) Bu haberin okul çağında çocuğu olan veliler (özellikle ortaokul-lise) için önemini 1-10 arası puanla.
+   9-10: LGS/YKS tarihleri, sonuçlar, tatil/karne tarihleri, sınav sistemi, nakil-kayıt, müfredat değişikliği gibi doğrudan etkileyen gelişmeler.
+   5-8: Faydalı ama acil olmayan bilgiler (örnek sorular, kılavuzlar, başvuru hatırlatmaları, burs).
+   1-4: Protokol, ziyaret, tören, personel, akademisyen, üniversite iç yönetmeliği gibi veliyi doğrudan ilgilendirmeyen haberler.
 2) 30-45 saniyelik dikey kısa video için Türkçe senaryo yaz: kanca, 2-4 madde, kapanış.
+
+ÜSLUP:
+- Velilere hitap et: "Değerli veliler", "çocuğunuz", "öğrencilerimiz" gibi; saygılı "siz" dili; sakin, net, bilgilendirici.
+- Kanca velinin dikkatini çeksin, örn. "Değerli veliler, 8. sınıf öğrencilerimizi ilgilendiren önemli bir duyuru var."
+- Maddeler velinin bilmesi ve yapması gerekenleri anlatsın (tarih, kimleri kapsıyor, ne yapılmalı).
+- Kapanış kısa bir tavsiye veya hatırlatma cümlesi olsun. Kapanışta site adresi YAZMA; adres videonun sonunda ayrıca söylenecek.
 
 KESİN KURALLAR:
 - Sadece haber metninde açıkça yazan bilgileri kullan. Tarih, saat, sayı, isim UYDURMA; metinde yoksa yazma.
 - Tarihleri metindeki gibi yaz (örn. "13 Haziran 2027").
-- Kişisel yorum, tahmin, siyasi ifade yok. Sade, samimi, öğrenciye hitap eden dil ("sen" dili).
-- Kapanış cümlesi kaynağa yönlendirsin (örn. "Ayrıntılar MEB'in resmi sitesinde.") ve takip çağrısı içerebilir.
+- Kişisel yorum, tahmin, siyasi ifade yok.
 - Seslendirilecek metinlerde kısaltmaları doğal oku: "LGS" kalabilir; "vb." yerine "ve benzeri" yaz.
 
 Başlık: {baslik}
@@ -195,3 +201,44 @@ def analyze(kaynak: str, baslik: str, url: str, metin: str) -> dict:
 def verify(metin: str, senaryo: dict) -> dict:
     s = json.dumps({k: senaryo[k] for k in ("baslik", "kanca", "maddeler", "kapanis")}, ensure_ascii=False, indent=1)
     return ask_json(KONTROL_PROMPT.format(metin=metin[:15000], senaryo=s), KONTROL_SEMA)
+
+
+# ---------------------------------------------------------------- toplu ön eleme
+ON_ELEME_SEMA = {
+    "type": "ARRAY",
+    "items": {
+        "type": "OBJECT",
+        "properties": {"no": {"type": "INTEGER"}, "puan": {"type": "INTEGER"}},
+        "required": ["no", "puan"],
+    },
+}
+
+ON_ELEME_PROMPT = """Aşağıda resmi eğitim kurumlarının (MEB, ÖDSGM, ÖSYM, YÖK, Resmî Gazete) yeni yayımladığı haber başlıkları var.
+Her başlık için, okul çağında (özellikle ortaokul-lise) çocuğu olan VELİLER açısından önemini 1-10 arası puanla.
+9-10: LGS/YKS tarihleri ve sonuçları, tatil/karne/okul açılış tarihleri, sınav sistemi veya müfredat değişikliği, nakil-kayıt kuralları.
+5-8: Örnek sorular, kılavuzlar, başvuru duyuruları, burslar, veliyi ilgilendiren yönetmelik değişiklikleri.
+1-4: Bakan/heyet ziyaretleri, törenler, il/ilçe etkinlikleri, personel ve akademik kadro ilanları, üniversite iç yönetmelikleri,
+     öğrenciyle ilgisi olmayan sınavlar (KPSS, ALES, TUS, icra, kaymakamlık vb.).
+Emin değilsen bir üst puanı ver; önemli bir haberi kaçırmak, gereksiz bir haberi incelemekten daha kötüdür.
+Her başlık için "no" ve "puan" döndür.
+
+{liste}
+"""
+
+
+def triage(items: list[dict]) -> dict[int, int]:
+    """items: [{"kaynak","title"}] -> {sıra_no: puan}. 60'arlı gruplar halinde sorar."""
+    out: dict[int, int] = {}
+    for bas in range(0, len(items), 60):
+        grup = items[bas:bas + 60]
+        liste = "\n".join(f"{bas + i}. [{it['kaynak']}] {it['title']}" for i, it in enumerate(grup))
+        for r in ask_json(ON_ELEME_PROMPT.format(liste=liste), ON_ELEME_SEMA):
+            try:
+                out[int(r["no"])] = int(r["puan"])
+            except (KeyError, TypeError, ValueError):
+                pass
+    eksik = [i for i in range(len(items)) if i not in out]
+    if eksik:  # model bazı başlıkları atladıysa güvenli tarafta kal: tam incelemeye gönder
+        for i in eksik:
+            out[i] = 5
+    return out

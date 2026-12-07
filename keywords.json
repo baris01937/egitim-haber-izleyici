@@ -2,7 +2,7 @@
   "_aciklama": "Puanlama: başlıkta geçen her 'yuksek' kelime +3, 'orta' +1, 'dislama' -5. Toplam puan 'esik' değerine eşit veya büyükse Telegram'a bildirilir. Büyük/küçük harf ve Türkçe karakter farkı önemsizdir (ö=o, ş=s ...). Kelimeler başlangıçtan eşleşir: 'sınav' -> 'sınavları' da tutar.",
   "esik": 4,
   "aday_esik": 1,
-  "_aday_aciklama": "GEMINI_API_KEY varsa: puanı aday_esik ve üstü olan haberler Gemini'ye sorulur; Gemini 7+ derse video, 5-6 derse yazılı özet gelir. Anahtar yoksa eski usul esik kullanılır.",
+  "_aday_aciklama": "GEMINI_API_KEY varsa: dışlama kelimesi taşımayan TÜM yeni başlıklar Gemini'ye toplu sorulur (ön eleme). 5+ alanlar tam incelenir; 7+ video, 5-6 yazılı özet. Gemini hiç yanıt vermezse puanı aday_esik ve üstü olanlar işlenir. Anahtar yoksa eski usul esik kullanılır.",
   "yuksek": [
     "LGS", "YKS", "TYT", "AYT", "YDT", "MSÜ",
     "bursluluk", "İOKBS", "PYBS", "merkezi sınav", "merkezî sınav",

@@ -56,7 +56,7 @@ Depoda **Settings → Secrets and variables → Actions → New repository secre
 
 ## Faz 2: Gemini + otomatik video
 `GEMINI_API_KEY` secret'ı eklendiğinde izleyici şöyle çalışır:
-1. Anahtar kelime puanı `aday_esik` (varsayılan 1) ve üstü olan yeni haberler Gemini'ye gönderilir.
+1. Yeni haberlerin başlıkları tek seferde Gemini'ye sorulur (ön eleme). Yalnızca dışlama kelimesi taşıyanlar (ziyaret, tören, personel ilanı…) sorulmaz. Ön puanı 5+ olanlar tam incelenir. Gemini hiç yanıt vermezse anahtar kelime puanı `aday_esik` ve üstü olanlar işlenir; haber kaybolmaz.
 2. Gemini haberin tam metnini okuyup 1–10 arası önem puanı verir:
    - **7 ve üstü:** Senaryo yazılır, ikinci bir Gemini çağrısı senaryoyu haberle karşılaştırır, edge-tts ile seslendirilir, HyperFrames ile 9:16 video render edilir, video Telegram'a gelir.
    - **5–6:** Yalnızca yazılı özet gelir.
@@ -72,3 +72,6 @@ Depoda **Settings → Secrets and variables → Actions → New repository secre
 | `tts.py` | Türkçe seslendirme (ses: `tr-TR-AhmetNeural`, kadın sesi için `tr-TR-EmelNeural`) |
 | `video.py` | Matematikle Barış tasarımında video şablonu |
 | `video_assets/logo.png` | Videodaki MB logosu |
+| `video_assets/fonts/` | Sitedeki yazı tipleri (Baloo 2, Nunito) |
+
+Video tasarımı matematiklebaris.net ile aynıdır (kareli kâğıt zemin, nane/sarı vurgular). Senaryo velilere hitap eder; videonun sonunda haberin yayımlandığı site adresi söylenir ve ekranda gösterilir.
