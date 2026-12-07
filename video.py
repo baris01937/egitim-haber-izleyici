@@ -72,9 +72,28 @@ def caption_groups(segments: list[dict], max_words: int = 4, max_chars: int = 21
     return out
 
 
-def title_size(t: str) -> int:
-    n = len(t)
-    return 96 if n <= 18 else 84 if n <= 30 else 72 if n <= 42 else 62
+def title_size(t: str, max_w: int = 750, max_h: int = 212, lo: int = 54, hi: int = 112) -> int:
+    """Başlığın kutuya (max_w x max_h) sığacağı en büyük yazı boyutu.
+    Satırlar tarayıcı gibi kelime kelime kırılır; Baloo 2 ExtraBold'da harf ~0.47em, boşluk ~0.25em,
+    güvenlik için genişliğin %92'si kullanılır."""
+    words = t.split()
+    for f in range(hi, lo - 1, -2):
+        limit = max_w * 0.92
+        satir, cur = 1, 0.0
+        for w in words:
+            ww = len(w) * 0.47 * f
+            if ww > limit:  # tek kelime bile sığmıyor
+                satir = 99
+                break
+            add = ww if cur == 0 else cur + 0.25 * f + ww
+            if add > limit:
+                satir += 1
+                cur = ww
+            else:
+                cur = add
+        if satir * f * 1.02 <= max_h:
+            return f
+    return lo
 
 
 def build_html(s: dict, kaynak: str, site: str, tarih: str, narr: dict) -> str:
@@ -82,9 +101,10 @@ def build_html(s: dict, kaynak: str, site: str, tarih: str, narr: dict) -> str:
     segs = narr["segments"]          # [kanca, madde1..n, kapanis, site cümlesi]
     maddeler = s["maddeler"][:4]
     n = len(maddeler)
-    card_h, gap = (96, 18) if n >= 4 else (112, 24)
-    top0 = 680
-    bullet_font = 32 if n >= 4 else 36
+    card_h, gap = (100, 11) if n >= 4 else (124, 24)
+    top0 = 672
+    bullet_font = 35 if n >= 4 else 44
+    intro_end = round(max(1.5, segs[1]["start"] - 0.1), 3)  # giriş kartı ilk maddeye kadar
 
     bullets = []
     for i, m in enumerate(maddeler):
@@ -132,31 +152,39 @@ def build_html(s: dict, kaynak: str, site: str, tarih: str, narr: dict) -> str:
       #progress-wrap {{ position:absolute; left:0; top:0; width:{W}px; height:16px; background:var(--white); border-bottom:3px solid var(--ink); }}
       #progress {{ position:absolute; left:0; top:0; height:13px; width:{W}px; background:var(--mint); transform-origin:0 50%; }}
       #top {{ position:absolute; left:120px; right:210px; top:300px; height:62px; display:flex; align-items:center; gap:16px; }}
-      .pill {{ font-family:var(--display); font-weight:800; font-size:28px; line-height:1; padding:14px 24px 10px;
+      .pill {{ font-family:var(--display); font-weight:800; font-size:32px; line-height:1; padding:14px 26px 10px;
                border:3px solid var(--ink); border-radius:999px; box-shadow:4px 4px 0 var(--ink); white-space:nowrap; }}
       #pill-veli {{ background:var(--mint); }}
       #pill-kaynak {{ background:var(--yellow); }}
-      #title {{ position:absolute; left:120px; right:210px; top:385px; height:275px; display:flex; flex-direction:column; justify-content:center; }}
+      #title {{ position:absolute; left:120px; right:210px; top:375px; height:290px; display:flex; flex-direction:column; justify-content:center; }}
       #title-text {{ font-family:var(--display); font-weight:800; line-height:1.0; color:var(--ink); }}
       #title-bar {{ margin-top:14px; width:240px; height:16px; background:var(--yellow); border:3px solid var(--ink); border-radius:999px; transform-origin:0 50%; }}
-      #source {{ margin-top:14px; font-size:28px; font-weight:800; color:var(--ink-soft); }}
+      #source {{ margin-top:14px; font-size:30px; font-weight:800; color:var(--ink-soft); }}
       .layer {{ position:absolute; inset:0; }}
-      .bullet {{ position:absolute; left:120px; right:210px; }}
+      #intro {{ position:absolute; left:120px; right:300px; top:330px; height:760px; display:flex; flex-direction:column;
+                align-items:center; justify-content:center; gap:44px; }}
+      #intro-card {{ width:100%; background:var(--red); color:var(--white); border:5px solid var(--ink); border-radius:28px;
+                     box-shadow:10px 10px 0 var(--ink); padding:34px 20px 18px; text-align:center; }}
+      #intro-l1 {{ font-family:var(--display); font-weight:800; font-size:100px; line-height:0.95; }}
+      #intro-l2 {{ font-family:var(--display); font-weight:800; font-size:140px; line-height:0.95; color:var(--yellow);
+                   text-shadow:6px 6px 0 var(--ink); }}
+      #intro-title {{ font-family:var(--display); font-weight:800; line-height:1.02; text-align:center; color:var(--ink); }}
+      .bullet {{ position:absolute; left:120px; right:300px; }}  /* TikTok: alt yarıda sağdan geniş pay */
       .card {{ height:100%; display:flex; align-items:center; gap:20px; background:var(--white); color:var(--ink);
                border:3px solid var(--ink); border-radius:18px; padding:0 22px; box-shadow:6px 6px 0 var(--ink); }}
-      .num {{ flex:none; width:58px; height:58px; border-radius:50%; background:var(--mint); border:3px solid var(--ink); color:var(--ink);
-              font-family:var(--display); font-weight:800; font-size:32px; display:flex; align-items:center; justify-content:center; padding-top:4px; }}
-      .btxt {{ font-weight:800; line-height:1.15; }}
-      .cap {{ position:absolute; left:120px; right:210px; top:1118px; height:120px; display:flex; align-items:center; justify-content:center; text-align:center; }}
-      .cap span {{ display:inline-block; font-family:var(--display); font-weight:800; font-size:50px; line-height:1.05; color:var(--ink);
+      .num {{ flex:none; width:64px; height:64px; border-radius:50%; background:var(--mint); border:3px solid var(--ink); color:var(--ink);
+              font-family:var(--display); font-weight:800; font-size:36px; display:flex; align-items:center; justify-content:center; padding-top:4px; }}
+      .btxt {{ font-weight:800; line-height:1.08; }}
+      .cap {{ position:absolute; left:120px; right:300px; top:1118px; height:120px; display:flex; align-items:center; justify-content:center; text-align:center; }}
+      .cap span {{ display:inline-block; font-family:var(--display); font-weight:800; font-size:58px; line-height:1.05; color:var(--ink);
                    background:var(--yellow); border:3px solid var(--ink); border-radius:16px; padding:12px 22px 6px; box-shadow:5px 5px 0 var(--ink); }}
-      #cta {{ position:absolute; left:120px; right:210px; top:700px; height:330px; }}
+      #cta {{ position:absolute; left:120px; right:300px; top:690px; height:400px; }}
       #cta-card {{ height:100%; background:var(--mint); border:4px solid var(--ink); border-radius:24px; box-shadow:8px 8px 0 var(--ink);
                    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:0 24px; }}
-      #cta-label {{ font-family:var(--display); font-weight:800; font-size:40px; line-height:1; }}
-      #cta-site {{ font-family:var(--display); font-weight:800; font-size:{58 if len(site) <= 18 else 48}px; line-height:1; background:var(--white);
+      #cta-label {{ font-family:var(--display); font-weight:800; font-size:52px; line-height:1; }}
+      #cta-site {{ font-family:var(--display); font-weight:800; font-size:{66 if len(site) <= 16 else 52}px; line-height:1; background:var(--white);
                    border:3px solid var(--ink); border-radius:999px; padding:16px 30px 8px; }}
-      #cta-note {{ font-weight:800; font-size:28px; color:var(--ink-soft); }}
+      #cta-note {{ font-weight:800; font-size:36px; color:var(--ink-soft); }}
       #logo-card {{ position:absolute; left:255px; top:1345px; width:480px; height:210px; background:var(--white); border:3px solid var(--ink);
                     border-radius:22px; display:flex; align-items:center; justify-content:center; box-shadow:6px 6px 0 var(--ink); }}
       #logo-card img {{ width:420px; height:auto; }}
@@ -168,6 +196,12 @@ def build_html(s: dict, kaynak: str, site: str, tarih: str, narr: dict) -> str:
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{W}" data-height="{H}">
       <div id="bg" data-layout-ignore></div>
       <div id="progress-wrap" data-layout-ignore><div id="progress"></div></div>
+      <div id="intro-layer" class="layer">
+        <div id="intro" class="clip" data-start="0" data-duration="{intro_end}" data-track-index="1">
+          <div id="intro-card"><div id="intro-l1">SON DAKİKA</div><div id="intro-l2">DUYURU!</div></div>
+          <div id="intro-title" style="font-size:{title_size(s["baslik"], max_w=660, max_h=230, hi=96)}px">{e(s["baslik"])}</div>
+        </div>
+      </div>
       <div id="top"><span id="pill-veli" class="pill">VELİLERE DUYURU</span><span id="pill-kaynak" class="pill">{e(ETIKET.get(kaynak, kaynak))}</span></div>
       <div id="title">
         <div id="title-text" style="font-size:{title_size(s["baslik"])}px">{e(s["baslik"])}</div>
@@ -197,14 +231,23 @@ def build_html(s: dict, kaynak: str, site: str, tarih: str, narr: dict) -> str:
       const T = {total};
       tl.fromTo("#bg", {{ x: 0, y: 0 }}, {{ x: -42, y: -42, duration: T, ease: "none" }}, 0);
       tl.fromTo("#progress", {{ scaleX: 0 }}, {{ scaleX: 1, duration: T, ease: "none" }}, 0);
-      tl.fromTo("#title-text", {{ scale: 0.97 }}, {{ scale: 1, duration: 0.6, ease: "power3.out" }}, 0);
-      tl.fromTo("#title-bar", {{ scaleX: 0.15 }}, {{ scaleX: 1, duration: 0.7, ease: "power3.out" }}, 0.15);
+      const IE = {intro_end};
+      // giriş: SON DAKİKA kartı (kare 0'da görünür, nabız gibi atar), sonra normal düzene geçiş
+      tl.fromTo("#intro-card", {{ scale: 0.94, rotation: -3 }}, {{ scale: 1, rotation: -2, duration: 0.35, ease: "back.out(2)" }}, 0);
+      tl.to("#intro-card", {{ scale: 1.05, duration: 0.28, yoyo: true, repeat: 3, ease: "sine.inOut" }}, 0.45);
+      tl.fromTo("#intro-title", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }}, 0.25);
+      tl.to(["#intro-card", "#intro-title"], {{ opacity: 0, scale: 0.9, duration: 0.25, ease: "power2.in" }}, IE - 0.25);
+      tl.set(["#top", "#title"], {{ opacity: 0 }}, 0);
+      tl.to(["#top", "#title"], {{ opacity: 1, duration: 0.35, ease: "power2.out" }}, IE);
+      tl.fromTo("#title-text", {{ scale: 0.97 }}, {{ scale: 1, duration: 0.6, ease: "power3.out" }}, IE);
+      tl.fromTo("#title-bar", {{ scaleX: 0.15 }}, {{ scaleX: 1, duration: 0.7, ease: "power3.out" }}, IE + 0.15);
       {bullet_ids}.forEach((id) => {{
         const st = parseFloat(document.getElementById(id).dataset.start);
         tl.fromTo("#" + id + "-card", {{ opacity: 0, y: 40, scale: 0.96 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }}, st);
         tl.to("#" + id + "-card", {{ opacity: 0, duration: 0.3, ease: "power2.in" }}, {cta_start} - 0.1);
       }});
       tl.fromTo("#cta-card", {{ opacity: 0, scale: 0.85, rotation: -2 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }}, {cta_start});
+      tl.to("#cta-site", {{ scale: 1.06, duration: 0.35, yoyo: true, repeat: 5, ease: "sine.inOut" }}, {cta_start} + 0.7);
       {cap_ids}.forEach((id) => {{
         const host = document.getElementById(id);
         const st = parseFloat(host.dataset.start), en = st + parseFloat(host.dataset.duration);
