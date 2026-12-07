@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parent
 STATE_FILE = ROOT / "state" / "seen.json"
 KEYWORDS_FILE = ROOT / "keywords.json"
 MAX_SEEN = 5000
-FAIL_ALERT_AFTER = 6  # bir kaynak art arda bu kadar kez hata verirse Telegram'a uyarı
+FAIL_ALERT_AFTER = 6
+MAX_PER_RUN = 3  # bir çalışmada Gemini'ye gönderilecek en fazla haber  # bir kaynak art arda bu kadar kez hata verirse Telegram'a uyarı
 UA = "Mozilla/5.0 (compatible; egitim-haber-izleyici/1.0)"
 TZ_TR = dt.timezone(dt.timedelta(hours=3))
 
@@ -231,8 +232,12 @@ def run_test() -> int:
 def run() -> None:
     kw = load_keywords()
     threshold = kw[0]
+    aday_esik = json.loads(KEYWORDS_FILE.read_text(encoding="utf-8")).get("aday_esik", 1)
+    import gemini
+    ai = gemini.enabled()
     state = load_state()
     state.setdefault("seeded", [])
+    state.setdefault("kuyruk", [])
     first_run = not state["seen"]
     seen = set(state["seen"])
     now = dt.datetime.now(TZ_TR).strftime("%d.%m.%Y %H:%M")
@@ -261,7 +266,14 @@ def run() -> None:
             new_total += 1
             s, hits = score(it["title"], kw)
             print(f"  yeni [{s:+d}] {name}: {it['title'][:110]}")
-            if seeding or s < threshold:
+            if seeding:
+                continue
+            if ai:  # Faz 2: Gemini'ye gidecek adaylar kuyruğa
+                if s >= aday_esik:
+                    state["kuyruk"].append({"kaynak": name, "title": it["title"], "url": it["url"],
+                                            "score": s, "hits": hits})
+                continue
+            if s < threshold:
                 continue
             notified += 1
             tg_send(
@@ -278,8 +290,30 @@ def run() -> None:
         print(f"İlk çalışma: {new_total} mevcut haber 'görüldü' olarak kaydedildi, bildirim gönderilmedi.")
         tg_send(f"✅ Eğitim haber izleyicisi kuruldu ({now}). {new_total} mevcut haber kaydedildi; "
                 f"bundan sonra çıkan önemli haberler buraya gelecek.")
+    if ai and state["kuyruk"]:
+        import pipeline
+        save_state(state)
+        for _ in range(min(MAX_PER_RUN, len(state["kuyruk"]))):
+            item = state["kuyruk"].pop(0)
+            sonuc = pipeline.safe_handle(item)
+            print(f"  -> {sonuc}")
+            if sonuc.startswith(("video", "özet")):
+                notified += 1
+            save_state(state)
+        if state["kuyruk"]:
+            print(f"  Kuyrukta {len(state['kuyruk'])} haber kaldı; sonraki çalışmada işlenecek.")
     print(f"{now} - yeni: {new_total}, bildirilen: {notified}")
     save_state(state)
+
+
+def run_demo(url: str, kaynak: str) -> None:
+    """Belirli bir haber linki için uçtan uca video üret ve Telegram'a gönder (puandan bağımsız)."""
+    import pipeline
+    page = fetch(url)
+    m = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", page) or re.search(r"(?is)<title>(.*?)</title>", page)
+    title = clean(m.group(1)) if m else url
+    print(pipeline.handle({"kaynak": kaynak, "title": title, "url": url, "score": 0, "hits": []},
+                          force_video=True))
 
 
 if __name__ == "__main__":
@@ -287,5 +321,8 @@ if __name__ == "__main__":
         sys.exit(run_test())
     if "--chat-id" in sys.argv:
         tg_chat_id()
+    elif "--demo" in sys.argv:
+        i = sys.argv.index("--demo")
+        run_demo(sys.argv[i + 1], sys.argv[i + 2] if len(sys.argv) > i + 2 else "MEB")
     else:
         run()

@@ -51,3 +51,24 @@ Depoda **Settings → Secrets and variables → Actions → New repository secre
 - Puanlama yalnızca başlığa bakar. Faz 2'de Gemini haberin içeriğini okuyup daha akıllı karar verecek.
 - Bir kaynak art arda 6 kez okunamazsa Telegram'a uyarı gelir (site yapısı değişmiş olabilir).
 - X (Twitter) hesapları izlenmiyor. Ücretsiz okuma yolu yok, duyurular zaten sitelerde de yayınlanıyor.
+
+---
+
+## Faz 2: Gemini + otomatik video
+`GEMINI_API_KEY` secret'ı eklendiğinde izleyici şöyle çalışır:
+1. Anahtar kelime puanı `aday_esik` (varsayılan 1) ve üstü olan yeni haberler Gemini'ye gönderilir.
+2. Gemini haberin tam metnini okuyup 1–10 arası önem puanı verir:
+   - **7 ve üstü:** Senaryo yazılır, ikinci bir Gemini çağrısı senaryoyu haberle karşılaştırır, edge-tts ile seslendirilir, HyperFrames ile 9:16 video render edilir, video Telegram'a gelir.
+   - **5–6:** Yalnızca yazılı özet gelir.
+   - **4 ve altı:** Atlanır (Actions kayıtlarında görünür).
+3. Senaryoda haberle uyuşmayan bir bilgi bulunursa Telegram mesajında **⚠️ Kontrol uyarısı** çıkar. Yayınlamadan önce mutlaka bak.
+
+**Elle deneme:** Actions → **Video deneme** → Run workflow → haber linkini yapıştır. Video Telegram'a gelir, ayrıca çalışma sayfasından indirilebilir.
+
+| Dosya | Görevi |
+|---|---|
+| `pipeline.py` | Haber metni → Gemini → video → Telegram |
+| `gemini.py` | Önem puanı, senaryo ve doğruluk kontrolü (model otomatik seçilir; `GEMINI_MODEL` ile sabitlenebilir) |
+| `tts.py` | Türkçe seslendirme (ses: `tr-TR-AhmetNeural`, kadın sesi için `tr-TR-EmelNeural`) |
+| `video.py` | Matematikle Barış tasarımında video şablonu |
+| `video_assets/logo.png` | Videodaki MB logosu |
