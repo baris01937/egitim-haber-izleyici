@@ -310,8 +310,8 @@ def run_demo(url: str, kaynak: str) -> None:
     """Belirli bir haber linki için uçtan uca video üret ve Telegram'a gönder (puandan bağımsız)."""
     import pipeline
     page = fetch(url)
-    m = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", page) or re.search(r"(?is)<title>(.*?)</title>", page)
-    title = clean(m.group(1)) if m else url
+    m = re.search(r"(?is)<title>(.*?)</title>", page)  # sitelerde <h1> genelde kurum adı; <title> haber başlığı
+    title = clean(m.group(1)).split(" | ")[0].strip() if m else url
     print(pipeline.handle({"kaynak": kaynak, "title": title, "url": url, "score": 0, "hits": []},
                           force_video=True))
 
