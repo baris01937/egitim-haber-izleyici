@@ -50,7 +50,7 @@ def spoken_site(site: str) -> str:
     return " nokta ".join(p for p in parts if p)
 
 
-def caption_groups(segments: list[dict], max_words: int = 4, max_chars: int = 21) -> list[dict]:
+def caption_groups(segments: list[dict], max_words: int = 4, max_chars: int = 20) -> list[dict]:
     groups = []
     for seg in segments:
         cur: list[dict] = []
@@ -101,9 +101,9 @@ def build_html(s: dict, kaynak: str, site: str, tarih: str, narr: dict) -> str:
     segs = narr["segments"]          # [kanca, madde1..n, kapanis, site cümlesi]
     maddeler = s["maddeler"][:4]
     n = len(maddeler)
-    card_h, gap = (100, 11) if n >= 4 else (124, 24)
-    top0 = 672
-    bullet_font = 35 if n >= 4 else 44
+    card_h, gap = (128, 16) if n >= 4 else (160, 30)
+    top0 = 700
+    bullet_font = 48 if n >= 4 else 58
     intro_end = round(max(1.5, segs[1]["start"] - 0.1), 3)  # giriş kartı ilk maddeye kadar
 
     bullets = []
@@ -151,45 +151,45 @@ def build_html(s: dict, kaynak: str, site: str, tarih: str, narr: dict) -> str:
              background-size:42px 42px; }}
       #progress-wrap {{ position:absolute; left:0; top:0; width:{W}px; height:16px; background:var(--white); border-bottom:3px solid var(--ink); }}
       #progress {{ position:absolute; left:0; top:0; height:13px; width:{W}px; background:var(--mint); transform-origin:0 50%; }}
-      #top {{ position:absolute; left:120px; right:210px; top:300px; height:62px; display:flex; align-items:center; gap:16px; }}
-      .pill {{ font-family:var(--display); font-weight:800; font-size:32px; line-height:1; padding:14px 26px 10px;
+      #top {{ position:absolute; left:60px; right:60px; top:190px; height:80px; display:flex; align-items:center; justify-content:center; gap:16px; }}
+      .pill {{ font-family:var(--display); font-weight:800; font-size:44px; line-height:1; padding:18px 34px 12px;
                border:3px solid var(--ink); border-radius:999px; box-shadow:4px 4px 0 var(--ink); white-space:nowrap; }}
       #pill-veli {{ background:var(--mint); }}
       #pill-kaynak {{ background:var(--yellow); }}
-      #title {{ position:absolute; left:120px; right:210px; top:375px; height:290px; display:flex; flex-direction:column; justify-content:center; }}
+      #title {{ position:absolute; left:60px; right:60px; top:290px; height:390px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }}
       #title-text {{ font-family:var(--display); font-weight:800; line-height:1.0; color:var(--ink); }}
-      #title-bar {{ margin-top:14px; width:240px; height:16px; background:var(--yellow); border:3px solid var(--ink); border-radius:999px; transform-origin:0 50%; }}
-      #source {{ margin-top:14px; font-size:30px; font-weight:800; color:var(--ink-soft); }}
+      #title-bar {{ margin-top:16px; width:340px; height:20px; background:var(--yellow); border:3px solid var(--ink); border-radius:999px; transform-origin:50% 50%; }}
+      #source {{ margin-top:16px; font-size:40px; font-weight:800; color:var(--ink-soft); }}
       .layer {{ position:absolute; inset:0; }}
-      #intro {{ position:absolute; left:120px; right:300px; top:330px; height:760px; display:flex; flex-direction:column;
-                align-items:center; justify-content:center; gap:44px; }}
+      #intro {{ position:absolute; left:60px; right:60px; top:200px; height:1080px; display:flex; flex-direction:column;
+                align-items:center; justify-content:center; gap:56px; }}
       #intro-card {{ width:100%; background:var(--red); color:var(--white); border:5px solid var(--ink); border-radius:28px;
-                     box-shadow:10px 10px 0 var(--ink); padding:34px 20px 18px; text-align:center; }}
-      #intro-l1 {{ font-family:var(--display); font-weight:800; font-size:100px; line-height:0.95; }}
-      #intro-l2 {{ font-family:var(--display); font-weight:800; font-size:140px; line-height:0.95; color:var(--yellow);
+                     box-shadow:12px 12px 0 var(--ink); padding:44px 20px 22px; text-align:center; }}
+      #intro-l1 {{ font-family:var(--display); font-weight:800; font-size:150px; line-height:0.95; }}
+      #intro-l2 {{ font-family:var(--display); font-weight:800; font-size:215px; line-height:0.95; color:var(--yellow);
                    text-shadow:6px 6px 0 var(--ink); }}
       #intro-title {{ font-family:var(--display); font-weight:800; line-height:1.02; text-align:center; color:var(--ink); }}
-      .bullet {{ position:absolute; left:120px; right:300px; }}  /* TikTok: alt yarıda sağdan geniş pay */
-      .card {{ height:100%; display:flex; align-items:center; gap:20px; background:var(--white); color:var(--ink);
-               border:3px solid var(--ink); border-radius:18px; padding:0 22px; box-shadow:6px 6px 0 var(--ink); }}
-      .num {{ flex:none; width:64px; height:64px; border-radius:50%; background:var(--mint); border:3px solid var(--ink); color:var(--ink);
-              font-family:var(--display); font-weight:800; font-size:36px; display:flex; align-items:center; justify-content:center; padding-top:4px; }}
+      .bullet {{ position:absolute; left:60px; right:60px; }}  /* TikTok: alt yarıda sağdan geniş pay */
+      .card {{ height:100%; display:flex; align-items:center; gap:26px; background:var(--white); color:var(--ink);
+               border:4px solid var(--ink); border-radius:24px; padding:0 30px; box-shadow:8px 8px 0 var(--ink); }}
+      .num {{ flex:none; width:92px; height:92px; border-radius:50%; background:var(--mint); border:3px solid var(--ink); color:var(--ink);
+              font-family:var(--display); font-weight:800; font-size:54px; display:flex; align-items:center; justify-content:center; padding-top:6px; }}
       .btxt {{ font-weight:800; line-height:1.08; }}
-      .cap {{ position:absolute; left:120px; right:300px; top:1118px; height:120px; display:flex; align-items:center; justify-content:center; text-align:center; }}
-      .cap span {{ display:inline-block; font-family:var(--display); font-weight:800; font-size:58px; line-height:1.05; color:var(--ink);
-                   background:var(--yellow); border:3px solid var(--ink); border-radius:16px; padding:12px 22px 6px; box-shadow:5px 5px 0 var(--ink); }}
-      #cta {{ position:absolute; left:120px; right:300px; top:690px; height:400px; }}
+      .cap {{ position:absolute; left:60px; right:60px; top:1300px; height:150px; display:flex; align-items:center; justify-content:center; text-align:center; }}
+      .cap span {{ display:inline-block; font-family:var(--display); font-weight:800; font-size:80px; line-height:1.05; color:var(--ink);
+                   background:var(--yellow); border:4px solid var(--ink); border-radius:20px; padding:16px 30px 8px; box-shadow:7px 7px 0 var(--ink); }}
+      #cta {{ position:absolute; left:60px; right:60px; top:720px; height:540px; }}
       #cta-card {{ height:100%; background:var(--mint); border:4px solid var(--ink); border-radius:24px; box-shadow:8px 8px 0 var(--ink);
-                   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:0 24px; }}
-      #cta-label {{ font-family:var(--display); font-weight:800; font-size:52px; line-height:1; }}
-      #cta-site {{ font-family:var(--display); font-weight:800; font-size:{66 if len(site) <= 16 else 52}px; line-height:1; background:var(--white);
-                   border:3px solid var(--ink); border-radius:999px; padding:16px 30px 8px; }}
-      #cta-note {{ font-weight:800; font-size:36px; color:var(--ink-soft); }}
-      #logo-card {{ position:absolute; left:255px; top:1345px; width:480px; height:210px; background:var(--white); border:3px solid var(--ink);
+                   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; text-align:center; padding:0 30px; }}
+      #cta-label {{ font-family:var(--display); font-weight:800; font-size:78px; line-height:1; }}
+      #cta-site {{ font-family:var(--display); font-weight:800; font-size:{96 if len(site) <= 16 else 80}px; line-height:1; background:var(--white);
+                   border:4px solid var(--ink); border-radius:999px; padding:22px 40px 10px; }}
+      #cta-note {{ font-weight:800; font-size:52px; color:var(--ink-soft); }}
+      #logo-card {{ position:absolute; left:250px; top:1500px; width:580px; height:250px; background:var(--white); border:3px solid var(--ink);
                     border-radius:22px; display:flex; align-items:center; justify-content:center; box-shadow:6px 6px 0 var(--ink); }}
-      #logo-card img {{ width:420px; height:auto; }}
-      #handle {{ position:absolute; left:120px; right:210px; top:1590px; text-align:center; color:var(--ink); font-family:var(--display); font-weight:800; font-size:32px; }}
-      #site {{ position:absolute; left:120px; right:210px; top:1640px; text-align:center; color:var(--mint-deep); font-weight:800; font-size:28px; }}
+      #logo-card img {{ width:510px; height:auto; }}
+      #handle {{ position:absolute; left:60px; right:60px; top:1780px; text-align:center; color:var(--ink); font-family:var(--display); font-weight:800; font-size:42px; }}
+      #site {{ position:absolute; left:60px; right:60px; top:1840px; text-align:center; color:var(--mint-deep); font-weight:800; font-size:36px; }}
     </style>
   </head>
   <body>
@@ -199,12 +199,12 @@ def build_html(s: dict, kaynak: str, site: str, tarih: str, narr: dict) -> str:
       <div id="intro-layer" class="layer">
         <div id="intro" class="clip" data-start="0" data-duration="{intro_end}" data-track-index="1">
           <div id="intro-card"><div id="intro-l1">SON DAKİKA</div><div id="intro-l2">DUYURU!</div></div>
-          <div id="intro-title" style="font-size:{title_size(s["baslik"], max_w=660, max_h=230, hi=96)}px">{e(s["baslik"])}</div>
+          <div id="intro-title" style="font-size:{title_size(s["baslik"], max_w=960, max_h=400, hi=140)}px">{e(s["baslik"])}</div>
         </div>
       </div>
       <div id="top"><span id="pill-veli" class="pill">VELİLERE DUYURU</span><span id="pill-kaynak" class="pill">{e(ETIKET.get(kaynak, kaynak))}</span></div>
       <div id="title">
-        <div id="title-text" style="font-size:{title_size(s["baslik"])}px">{e(s["baslik"])}</div>
+        <div id="title-text" style="font-size:{title_size(s["baslik"], max_w=960, max_h=280, hi=150)}px">{e(s["baslik"])}</div>
         <div id="title-bar"></div>
         <div id="source">Kaynak: {e(site)} · {e(tarih)}</div>
       </div>
