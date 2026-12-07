@@ -1,0 +1,55 @@
+name: Video deneme
+
+# Elle çalıştırılır: istediğin bir haber linki için video üretip Telegram'a gönderir (puandan bağımsız).
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Haber linki"
+        required: true
+      kaynak:
+        description: "Kaynak"
+        type: choice
+        options: ["MEB", "ÖDSGM", "ÖSYM", "YÖK", "Resmî Gazete"]
+        default: "ÖDSGM"
+
+jobs:
+  deneme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Araçları hazırla (ffmpeg, edge-tts)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+
+      - name: HyperFrames önbelleği
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache
+          key: hf-${{ runner.os }}-0.10.21
+
+      - name: Video üret ve gönder
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          URL: ${{ inputs.url }}
+          KAYNAK: ${{ inputs.kaynak }}
+        run: .venv/bin/python watcher.py --demo "$URL" "$KAYNAK"
+
+      - name: Videoyu indirilebilir yap
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out/*/video.mp4
+          if-no-files-found: ignore
