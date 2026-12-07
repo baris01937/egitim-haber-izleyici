@@ -31,7 +31,7 @@ class GeminiBusy(RuntimeError):
     """Model yoğun / zaman aşımı: başka modele geçilmeli."""
 
 
-def _req(path: str, body: dict | None = None, timeout: int = 120, tries: int = 2) -> dict:
+def _req(path: str, body: dict | None = None, timeout: int = 100, tries: int = 2) -> dict:
     key = os.environ["GEMINI_API_KEY"]
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(f"{API}/{path}", data=data,
@@ -49,8 +49,8 @@ def _req(path: str, body: dict | None = None, timeout: int = 120, tries: int = 2
                 continue
             raise GeminiHTTPError(e.code, e.read()[:400]) from None
         except (TimeoutError, urllib.error.URLError) as e:
-            last = f"zaman aşımı/ağ: {e}"
-            continue
+            # Yavaş model: aynı modeli tekrar beklemek yerine hemen sıradaki modele geç
+            raise GeminiBusy(f"zaman aşımı/ağ: {e}") from None
     raise GeminiBusy(last)
 
 
