@@ -31,6 +31,7 @@ FAIL_ALERT_AFTER = 6    # bir kaynak art arda bu kadar kez hata verirse Telegram
 MAX_PER_RUN = 3         # bir çalışmada en fazla kaç haber için video/özet hazırlanır
 SURE_BUTCESI = 18 * 60  # sn; bu süre dolunca kuyrukta kalan haberler sonraki çalışmaya kalır
 ON_ELEME_PUAN = 5       # Gemini'nin başlığa verdiği ön puan bu ve üstüyse haber tam incelenir
+RAPOR_SAATI = 20        # her gün bu saatten (TR) sonraki ilk çalışmada günlük rapor gönderilir
 UA = "Mozilla/5.0 (compatible; egitim-haber-izleyici/1.0)"
 TZ_TR = dt.timezone(dt.timedelta(hours=3))
 
@@ -250,6 +251,23 @@ def run() -> None:
     state = load_state()
     state.setdefault("seeded", [])
     state.setdefault("kuyruk", [])
+
+    # Test: verilen haber linkini hiç görülmemiş say -> bu çalışmada gerçek akıştan geçer
+    test_url = os.environ.get("TEST_URL", "").strip()
+    if test_url:
+        tk = news_key(test_url)
+        once = len(state["seen"])
+        state["seen"] = [u for u in state["seen"] if news_key(u) != tk]
+        print(f"TEST: {tk} görülmemiş sayıldı ({once - len(state['seen'])} kayıt silindi).")
+
+    # Günlük istatistik (gün değişince sıfırlanır)
+    bugun = dt.datetime.now(TZ_TR).strftime("%Y-%m-%d")
+    ist = state.setdefault("istatistik", {})
+    if ist.get("tarih") != bugun:
+        ist.clear()
+        ist.update({"tarih": bugun, "kontrol": 0, "yeni": 0, "video": 0, "ozet": 0, "hata": 0, "kaynak_hata": 0})
+    ist["kontrol"] += 1
+
     first_run = not state["seen"]
     seen = {news_key(u) for u in state["seen"]}
     now = dt.datetime.now(TZ_TR).strftime("%d.%m.%Y %H:%M")
@@ -266,6 +284,7 @@ def run() -> None:
         except Exception as e:
             n = state["fails"].get(name, 0) + 1
             state["fails"][name] = n
+            ist["kaynak_hata"] += 1
             print(f"❌ {name}: {e} (art arda {n}. hata)")
             if n == FAIL_ALERT_AFTER:
                 tg_send(f"⚠️ <b>{esc(name)}</b> kaynağı art arda {n} kez okunamadı.\n<code>{esc(str(e))[:300]}</code>")
@@ -325,11 +344,46 @@ def run() -> None:
             print(f"  -> {sonuc}")
             if sonuc.startswith(("video", "özet")):
                 notified += 1
+            if sonuc.startswith("video"):
+                ist["video"] += 1
+            elif sonuc.startswith("özet"):
+                ist["ozet"] += 1
+            elif sonuc.startswith("hata"):
+                ist["hata"] += 1
             save_state(state)
         if state["kuyruk"]:
             print(f"  Kuyrukta {len(state['kuyruk'])} haber kaldı; sonraki çalışmada işlenecek.")
+
+    if not first_run:
+        ist["yeni"] += new_total
+    gunluk_rapor(state)
     print(f"{now} - yeni: {new_total}, bildirilen: {notified}, süre: {int(time.monotonic() - t0)} sn")
     save_state(state)
+
+
+def gunluk_rapor(state: dict) -> None:
+    """Her gün RAPOR_SAATI'nden sonraki ilk çalışmada Telegram'a kısa bir durum raporu gönderir."""
+    simdi = dt.datetime.now(TZ_TR)
+    ist = state["istatistik"]
+    if simdi.hour < RAPOR_SAATI or state.get("son_rapor") == ist["tarih"]:
+        return
+    state["son_rapor"] = ist["tarih"]
+    sorunlu = [k for k, v in state.get("fails", {}).items() if v]
+    durum = "✅ Sistem çalışıyor" if not sorunlu and not ist["hata"] else "⚠️ Dikkat: bazı hatalar var"
+    satirlar = [
+        f"📊 <b>Günlük rapor</b> · {simdi.strftime('%d.%m.%Y %H:%M')}",
+        durum,
+        "",
+        f"🔄 Kontrol sayısı: {ist['kontrol']}",
+        f"📰 Yeni haber: {ist['yeni']}",
+        f"🎬 Video: {ist['video']} · 📝 Özet: {ist['ozet']}",
+        f"⚠️ Video hattı hatası: {ist['hata']} · Site okuma hatası: {ist['kaynak_hata']}",
+    ]
+    if sorunlu:
+        satirlar.append(f"🔴 Şu an okunamayan: {', '.join(sorunlu)}")
+    if state.get("kuyruk"):
+        satirlar.append(f"⏳ Sırada bekleyen haber: {len(state['kuyruk'])}")
+    tg_send("\n".join(satirlar))
 
 
 def run_demo(url: str, kaynak: str) -> None:
