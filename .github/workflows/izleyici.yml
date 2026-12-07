@@ -1,0 +1,39 @@
+name: Haber izleyici
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # her 10 dakikada bir (GitHub birkaç dakika geciktirebilir)
+  workflow_dispatch:           # elle çalıştırmak için
+
+permissions:
+  contents: write              # görülen haberler listesini (state/seen.json) depoya kaydetmek için
+
+concurrency:
+  group: izleyici
+  cancel-in-progress: false
+
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Yeni haberleri kontrol et
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 watcher.py
+
+      - name: Görülen haberleri kaydet
+        run: |
+          git config user.name "haber-izleyici"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/seen.json
+          if git diff --cached --quiet; then
+            echo "Yeni haber yok, kayıt gerekmiyor."
+          else
+            git commit -m "Görülen haberler güncellendi"
+            git pull --rebase --autostash || true
+            git push
+          fi

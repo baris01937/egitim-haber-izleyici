@@ -1,0 +1,22 @@
+name: Erişim testi
+
+# Elle çalıştırılır: Actions sekmesi -> "Erişim testi" -> "Run workflow"
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sitelere ham erişim (HTTP kodu ve boyut)
+        run: |
+          for u in https://www.meb.gov.tr/ https://odsgm.meb.gov.tr/ https://www.osym.gov.tr/Duyurular/Index https://www.yok.gov.tr/tr/announcements https://www.resmigazete.gov.tr/; do
+            printf '%-45s ' "$u"
+            curl -s -o /dev/null -L -A "Mozilla/5.0" --max-time 30 -w "%{http_code}  %{size_download} bayt  %{time_total}s\n" "$u" || echo "BAĞLANTI HATASI"
+          done
+
+      - name: İzleyici ile haber okuma testi
+        run: python3 watcher.py --test
