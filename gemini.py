@@ -135,8 +135,13 @@ ANALIZ_SEMA = {
             },
         },
         "kapanis": {"type": "STRING", "description": "Velilere kısa tavsiye/hatırlatma, en fazla 14 kelime, site adresi içermez"},
+        "ig_aciklama": {"type": "STRING",
+                        "description": "Instagram Reels açıklaması: velilere hitap eden 2-4 kısa cümle, en önemli tarih/bilgi dahil, "
+                                       "1-3 uygun emoji olabilir; site adresi ve hashtag YAZMA"},
+        "hashtagler": {"type": "ARRAY", "minItems": 4, "maxItems": 8,
+                       "items": {"type": "STRING", "description": "Türkçe hashtag, # işareti ve boşluk olmadan, örn. LGS2027"}},
     },
-    "required": ["puan", "neden", "ozet", "baslik", "kanca", "maddeler", "kapanis"],
+    "required": ["puan", "neden", "ozet", "baslik", "kanca", "maddeler", "kapanis", "ig_aciklama", "hashtagler"],
 }
 
 ANALIZ_PROMPT = """Sen "Matematikle Barış" adlı eğitim hesabının içerik editörüsün. Bu hesap, resmi eğitim haberlerini
@@ -148,6 +153,8 @@ Aşağıda resmi bir kurumun ({kaynak}) yayımladığı bir haber/duyuru var.
    5-8: Faydalı ama acil olmayan bilgiler (örnek sorular, kılavuzlar, başvuru hatırlatmaları, burs).
    1-4: Protokol, ziyaret, tören, personel, akademisyen, üniversite iç yönetmeliği gibi veliyi doğrudan ilgilendirmeyen haberler.
 2) 30-45 saniyelik dikey kısa video için Türkçe senaryo yaz: kanca, 2-4 madde, kapanış.
+3) Videonun Instagram'da paylaşılacağı açıklamayı (ig_aciklama) ve 4-8 hashtag yaz.
+   Hashtagler konuya özgü olsun (ör. LGS, LGS2027, YKS, MEB, KarneTatili, Veli, OrtakSınav); genel ve alakasız etiket kullanma.
 
 ÜSLUP:
 - Velilere hitap et: "Değerli veliler", "çocuğunuz", "öğrencilerimiz" gibi; saygılı "siz" dili; sakin, net, bilgilendirici.
@@ -199,7 +206,8 @@ def analyze(kaynak: str, baslik: str, url: str, metin: str) -> dict:
 
 
 def verify(metin: str, senaryo: dict) -> dict:
-    s = json.dumps({k: senaryo[k] for k in ("baslik", "kanca", "maddeler", "kapanis")}, ensure_ascii=False, indent=1)
+    s = json.dumps({k: senaryo[k] for k in ("baslik", "kanca", "maddeler", "kapanis", "ig_aciklama") if k in senaryo},
+                   ensure_ascii=False, indent=1)
     return ask_json(KONTROL_PROMPT.format(metin=metin[:15000], senaryo=s), KONTROL_SEMA)
 
 

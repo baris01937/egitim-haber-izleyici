@@ -111,6 +111,27 @@ def render_send(job: dict) -> None:
         tg_send(f"🎙️ <b>Senaryo</b>\n{esc(senaryo_txt)}")
     elif not tg_send_video(mp4, caption):
         raise RuntimeError("Telegram videoyu kabul etmedi")
+    # Instagram'a elle yükleme için: dokununca kopyalanan hazır açıklama
+    tg_send("📋 <b>Instagram açıklaması</b> (dokun, kopyalanır)\n\n"
+            f"<pre>{esc(instagram_caption(a, video.site_of(url, kaynak)))}</pre>")
+
+
+SABIT_ETIKETLER = ["matematiklebaris", "veli", "eğitim", "MEB"]
+
+
+def instagram_caption(a: dict, site: str) -> str:
+    """Gemini'nin yazdığı açıklama + kaynak site + hesap + hashtag'ler (tekrarsız)."""
+    aciklama = (a.get("ig_aciklama") or a.get("ozet") or a.get("baslik", "")).strip()
+    etiketler, gorulen = [], set()
+    for t in list(a.get("hashtagler") or []) + SABIT_ETIKETLER:
+        t = re.sub(r"[^\w]+", "", str(t))  # Instagram etiketinde yalnızca harf/rakam/alt çizgi geçerli
+        if t and t.lower() not in gorulen:
+            gorulen.add(t.lower())
+            etiketler.append("#" + t)
+    return (f"{aciklama}\n\n"
+            f"📌 Ayrıntılar: {site}\n"
+            f"👉 Güncel eğitim duyuruları için takipte kalın: @_matematiklebaris_\n\n"
+            + " ".join(etiketler[:12]))
 
 
 def handle(item: dict, force_video: bool = False) -> str:
