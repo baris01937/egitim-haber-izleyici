@@ -649,7 +649,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261208-2.htm",
   "odsgm.meb.gov.tr/icerik/1782",
   "meb.gov.tr/duyuru/42792",
-  "https://www.osym.gov.tr/2026-yds2-sinav-sonuclari-aciklandi"
+  "https://www.osym.gov.tr/2026-yds2-sinav-sonuclari-aciklandi",
+  "https://www.osym.gov.tr/2026-yds2-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi"
  ],
  "fails": {
   "MEB": 0,
@@ -669,7 +670,7 @@
  "istatistik": {
   "tarih": "2026-12-08",
   "kontrol": 7,
-  "yeni": 3,
+  "yeni": 4,
   "video": 1,
   "ozet": 0,
   "hata": 0,
