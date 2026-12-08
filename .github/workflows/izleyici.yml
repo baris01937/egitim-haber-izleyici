@@ -1,9 +1,9 @@
 name: Haber izleyici
 
+# Zamanlama: cron-job.org her 10 dakikada bir bu iş akışını workflow_dispatch ile başlatır.
+# (GitHub'ın kendi zamanlayıcısı güvenilmez çıktığı için kapatıldı.)
 on:
-  schedule:
-    - cron: "7,17,27,37,47,57 * * * *"   # 10 dakikada bir; saat başı yoğunluğundan kaçmak için yuvarlak olmayan dakikalar
-  workflow_dispatch:           # elle çalıştırmak için (cron-job.org da bunu kullanır)
+  workflow_dispatch:
     inputs:
       test_url:
         description: "Test: bu haber linkini hiç görülmemiş say (boş bırakılırsa normal çalışma)"
