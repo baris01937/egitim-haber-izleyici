@@ -653,7 +653,7 @@
   "https://www.osym.gov.tr/2026-yds2-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi"
  ],
  "fails": {
-  "MEB": 0,
+  "MEB": 1,
   "ÖDSGM": 0,
   "ÖSYM": 0,
   "YÖK": 0,
@@ -674,6 +674,6 @@
   "video": 1,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 2
+  "kaynak_hata": 3
  }
 }
