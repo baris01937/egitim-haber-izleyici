@@ -652,7 +652,8 @@
   "https://www.osym.gov.tr/2026-yds2-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi",
   "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-baskani-ozvar-turk-dunyasi-yuksekogretim-alanini-somut-projelerle-guclendirecegiz-CkU62",
   "meb.gov.tr/haber/42800",
-  "odsgm.meb.gov.tr/icerik/1782"
+  "odsgm.meb.gov.tr/icerik/1782",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261209-2.htm"
  ],
  "fails": {
   "MEB": 0,
@@ -670,12 +671,12 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-08",
-  "yeni": 6,
-  "video": 1,
+  "tarih": "2026-12-09",
+  "yeni": 1,
+  "video": 0,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 7
+  "kaynak_hata": 0
  },
  "son_rapor": "2026-12-08",
  "video_kuyruk": []
