@@ -265,8 +265,7 @@ def run() -> None:
     ist = state.setdefault("istatistik", {})
     if ist.get("tarih") != bugun:
         ist.clear()
-        ist.update({"tarih": bugun, "kontrol": 0, "yeni": 0, "video": 0, "ozet": 0, "hata": 0, "kaynak_hata": 0})
-    ist["kontrol"] += 1
+        ist.update({"tarih": bugun, "yeni": 0, "video": 0, "ozet": 0, "hata": 0, "kaynak_hata": 0})
 
     first_run = not state["seen"]
     seen = {news_key(u) for u in state["seen"]}
@@ -317,11 +316,8 @@ def run() -> None:
                 tg_send(f"📢 <b>{esc(it['kaynak'])}</b> · puan {it['score']}\n\n<b>{esc(it['title'])}</b>\n\n"
                         f"🔑 {esc(', '.join(h for h in it['hits'] if not h.startswith('-')))}\n🔗 {esc(it['url'])}")
     elif yeni:
-        # Açıkça alakasız olanlar (yalnızca dışlama kelimesi taşıyanlar) hariç TÜM yeni başlıklar Gemini'ye sorulur.
-        adaylar = [it for it in yeni if it["score"] > -5]
-        atlanan = len(yeni) - len(adaylar)
-        if atlanan:
-            print(f"  {atlanan} haber dışlama kelimesi nedeniyle Gemini'ye sorulmadı.")
+        # TÜM yeni başlıklar tek bir toplu çağrıyla Gemini'ye sorulur (anahtar kelime ön süzgeci yok).
+        adaylar = yeni
         try:
             puanlar = gemini.triage(adaylar) if adaylar else {}
             for i, it in enumerate(adaylar):
@@ -374,7 +370,7 @@ def gunluk_rapor(state: dict) -> None:
         f"📊 <b>Günlük rapor</b> · {simdi.strftime('%d.%m.%Y %H:%M')}",
         durum,
         "",
-        f"🔄 Kontrol sayısı: {ist['kontrol']}",
+        f"🕗 Son kontrol: {simdi.strftime('%H:%M')} (sistem 10 dakikada bir çalışıyor)",
         f"📰 Yeni haber: {ist['yeni']}",
         f"🎬 Video: {ist['video']} · 📝 Özet: {ist['ozet']}",
         f"⚠️ Video hattı hatası: {ist['hata']} · Site okuma hatası: {ist['kaynak_hata']}",

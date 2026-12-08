@@ -56,7 +56,7 @@ Depoda **Settings → Secrets and variables → Actions → New repository secre
 
 ## Faz 2: Gemini + otomatik video
 `GEMINI_API_KEY` secret'ı eklendiğinde izleyici şöyle çalışır:
-1. Yeni haberlerin başlıkları tek seferde Gemini'ye sorulur (ön eleme). Yalnızca dışlama kelimesi taşıyanlar (ziyaret, tören, personel ilanı…) sorulmaz. Ön puanı 5+ olanlar tam incelenir. Gemini hiç yanıt vermezse anahtar kelime puanı `aday_esik` ve üstü olanlar işlenir; haber kaybolmaz.
+1. Tüm yeni haberlerin başlıkları tek bir toplu çağrıyla Gemini'ye sorulur (ön eleme). Ön puanı 5+ olanlar tam incelenir. Gemini hiç yanıt vermezse anahtar kelime puanı `aday_esik` ve üstü olanlar işlenir; haber kaybolmaz.
 2. Gemini haberin tam metnini okuyup 1–10 arası önem puanı verir:
    - **7 ve üstü:** Senaryo yazılır, ikinci bir Gemini çağrısı senaryoyu haberle karşılaştırır, edge-tts ile seslendirilir, HyperFrames ile 9:16 video render edilir, video Telegram'a gelir.
    - **5–6:** Yalnızca yazılı özet gelir.
@@ -75,3 +75,9 @@ Depoda **Settings → Secrets and variables → Actions → New repository secre
 | `video_assets/fonts/` | Sitedeki yazı tipleri (Baloo 2, Nunito) |
 
 Video tasarımı matematiklebaris.net ile aynıdır (kareli kâğıt zemin, nane/sarı vurgular). Senaryo velilere hitap eder; videonun sonunda haberin yayımlandığı site adresi söylenir ve ekranda gösterilir.
+
+## Zamanlama ve raporlar
+- İzleyiciyi **cron-job.org** her 10 dakikada bir başlatır (GitHub'ın kendi zamanlayıcısı güvenilmez çıktığı için kapatıldı).
+- Yeni haber yoksa depoya kayıt atılmaz.
+- Her gün 20:00'den sonraki ilk çalışmada Telegram'a günlük rapor gelir. Rapor gelmediyse cron-job.org'da görevin çalıştığını kontrol et.
+- Test: Actions → Haber izleyici → Run workflow → "test_url" kutusuna bir haber linki yaz; sistem o haberi yeni çıkmış gibi işler.
