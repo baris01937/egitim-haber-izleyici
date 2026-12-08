@@ -20,22 +20,40 @@ concurrency:
 jobs:
   izle:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
         with:
           ref: main   # sırada bekleyen çalışma da en güncel durum dosyasıyla başlasın (çakışma olmasın)
 
+      # 1. aşama: araç gerektirmez (yalnızca Python standart kütüphanesi). Haber kontrolü, Gemini, özetler.
+      - name: Yeni haberleri kontrol et
+        id: izle
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+          TEST_URL: ${{ inputs.test_url }}
+        run: python3 watcher.py
+
+      # 2. aşama: yalnızca video gereken bir haber varsa araçlar kurulur ve video üretilir.
       - uses: actions/setup-node@v5
+        if: steps.izle.outputs.video == 'true'
         with:
           node-version: 22
 
-      - name: Araçları hazırla (ffmpeg, edge-tts)
+      - name: Araçları kur (ffmpeg, edge-tts)
+        id: kur
+        if: steps.izle.outputs.video == 'true'
+        timeout-minutes: 6          # paket sunucusu takılırsa bekleme; video sonraki çalışmada denenir
+        continue-on-error: true
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
           python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
 
       - name: HyperFrames önbelleği
+        if: steps.izle.outputs.video == 'true' && steps.kur.outcome == 'success'
         uses: actions/cache@v4
         with:
           path: |
@@ -43,14 +61,13 @@ jobs:
             ~/.cache
           key: hf-${{ runner.os }}-0.10.21
 
-      - name: Yeni haberleri kontrol et
+      - name: Videoları üret ve gönder
+        if: steps.izle.outputs.video == 'true' && steps.kur.outcome == 'success'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PYTHONUNBUFFERED: "1"
-          TEST_URL: ${{ inputs.test_url }}
-        run: .venv/bin/python watcher.py
+        run: .venv/bin/python watcher.py --video
 
       - name: Görülen haberleri kaydet
         if: always()
