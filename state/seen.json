@@ -647,12 +647,12 @@
   "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulunun-onerisiyle-hayata-gecirilen-universite-hastaneleri-koordinasyon-komitesi-cumhurbaskani-karari-ile-kuruldu-AZSlR",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261208-1.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261208-2.htm",
-  "odsgm.meb.gov.tr/icerik/1782",
   "meb.gov.tr/duyuru/42792",
   "https://www.osym.gov.tr/2026-yds2-sinav-sonuclari-aciklandi",
   "https://www.osym.gov.tr/2026-yds2-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi",
   "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-baskani-ozvar-turk-dunyasi-yuksekogretim-alanini-somut-projelerle-guclendirecegiz-CkU62",
-  "meb.gov.tr/haber/42800"
+  "meb.gov.tr/haber/42800",
+  "odsgm.meb.gov.tr/icerik/1782"
  ],
  "fails": {
   "MEB": 0,
@@ -671,12 +671,12 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-08",
-  "kontrol": 7,
   "yeni": 6,
   "video": 1,
   "ozet": 0,
   "hata": 0,
   "kaynak_hata": 4
  },
- "son_rapor": "2026-12-08"
+ "son_rapor": "2026-12-08",
+ "video_kuyruk": []
 }
