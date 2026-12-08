@@ -655,7 +655,7 @@
   "odsgm.meb.gov.tr/icerik/1782"
  ],
  "fails": {
-  "MEB": 0,
+  "MEB": 1,
   "ÖDSGM": 0,
   "ÖSYM": 0,
   "YÖK": 0,
@@ -675,7 +675,7 @@
   "video": 1,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 4
+  "kaynak_hata": 5
  },
  "son_rapor": "2026-12-08",
  "video_kuyruk": []
