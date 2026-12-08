@@ -57,8 +57,14 @@ def tg_send_video(path: Path, caption: str) -> bool:
 
 
 # ---------------------------------------------------------------- ana işlem
-def handle(item: dict, force_video: bool = False) -> str:
-    """item: {"kaynak","title","url","score","hits"}. Ne yapıldığını döndürür."""
+# İki aşama:
+#   prepare(): araç gerektirmez (Gemini puanı, senaryo, kontrol, yazılı özet). Video gerekiyorsa iş paketi döner.
+#   render_send(): ffmpeg / edge-tts / Node gerektirir; videoyu üretip Telegram'a yollar.
+# Böylece araçlar yalnızca video gereken bir haber çıktığında kurulur.
+
+def prepare(item: dict, force_video: bool = False) -> dict:
+    """item: {"kaynak","title","url","score","hits"}.
+    Döner: {"durum": "atlandı"|"özet"|"video", "puan": int, "is": video iş paketi (yalnızca video ise)}"""
     kaynak, title, url = item["kaynak"], item["title"], item["url"]
     metin = article_text(url)
     if len(metin) < 80:
@@ -68,45 +74,67 @@ def handle(item: dict, force_video: bool = False) -> str:
     print(f"  Gemini [{puan}/10] {title[:90]} — {a.get('neden', '')[:120]}")
 
     if puan < BILDIRIM_PUAN and not force_video:
-        return f"atlandı ({puan}/10)"
+        return {"durum": "atlandı", "puan": puan}
 
     head = (f"📢 <b>{esc(kaynak)}</b> · önem {puan}/10\n<b>{esc(title)}</b>\n\n"
             f"📝 {esc(a.get('ozet', ''))}\n\n🔗 {esc(url)}")
 
     if puan < VIDEO_PUAN and not force_video:
         tg_send(head + "\n\n<i>(Video üretilmedi: önem puanı düşük.)</i>")
-        return f"özet gönderildi ({puan}/10)"
+        return {"durum": "özet", "puan": puan}
 
     k = gemini.verify(metin, a)
     uyari = ""
     if not k.get("dogru", True):
         uyari = "\n\n⚠️ <b>Kontrol uyarısı</b> (yayınlamadan önce bak):\n" + "\n".join(
             f"• {esc(s)}" for s in k.get("sorunlar", [])[:4])
-
-    import video  # edge-tts / hyperframes yalnızca video gerektiğinde yüklensin
     tarih = dt.datetime.now(TZ_TR).strftime("%d.%m.%Y")
+    return {"durum": "video", "puan": puan,
+            "is": {"haber": item, "analiz": a, "kontrol": k, "head": head, "uyari": uyari, "tarih": tarih,
+                   "deneme": 0}}
+
+
+def render_send(job: dict) -> None:
+    """Video iş paketini render edip Telegram'a gönderir (araçlar kurulu olmalı)."""
+    import video
+    item, a = job["haber"], job["analiz"]
+    kaynak, title, url = item["kaynak"], item["title"], item["url"]
     workdir = ROOT / "out" / re.sub(r"\W+", "-", title.lower())[:50]
-    mp4 = video.make_video(a, kaynak, url, tarih, workdir)
-    (workdir / "senaryo.json").write_text(json.dumps({"haber": item, "analiz": a, "kontrol": k},
-                                                     ensure_ascii=False, indent=1), encoding="utf-8")
+    mp4 = video.make_video(a, kaynak, url, job["tarih"], workdir)
+    (workdir / "senaryo.json").write_text(json.dumps(job, ensure_ascii=False, indent=1), encoding="utf-8")
     senaryo_txt = "\n".join([a["kanca"], *[m["metin"] for m in a["maddeler"]], a["kapanis"],
                              f"Ayrıntılara {video.site_of(url, kaynak)} adresinden ulaşabilirsiniz."])
-    caption = head + uyari + f"\n\n🎙️ <i>{esc(senaryo_txt)}</i>"
+    caption = job["head"] + job["uyari"] + f"\n\n🎙️ <i>{esc(senaryo_txt)}</i>"
     if len(caption) > 1024:  # Telegram açıklama sınırı: senaryoyu ayrı mesajla gönder
-        caption = head + uyari
-        tg_send_video(mp4, caption[:1024])
+        if not tg_send_video(mp4, (job["head"] + job["uyari"])[:1024]):
+            raise RuntimeError("Telegram videoyu kabul etmedi")
         tg_send(f"🎙️ <b>Senaryo</b>\n{esc(senaryo_txt)}")
-    else:
-        tg_send_video(mp4, caption)
-    return f"video gönderildi ({puan}/10)"
+    elif not tg_send_video(mp4, caption):
+        raise RuntimeError("Telegram videoyu kabul etmedi")
 
 
-def safe_handle(item: dict, force_video: bool = False) -> str:
+def handle(item: dict, force_video: bool = False) -> str:
+    """Tek seferde hazırlık + video (Video deneme iş akışı bunu kullanır)."""
+    r = prepare(item, force_video)
+    if r["durum"] == "video":
+        render_send(r["is"])
+        return f"video gönderildi ({r['puan']}/10)"
+    return f"{r['durum']} ({r['puan']}/10)"
+
+
+def safe_prepare(item: dict) -> dict:
     try:
-        return handle(item, force_video)
+        return prepare(item)
     except Exception as e:
         traceback.print_exc()
-        tg_send(f"⚠️ Video hattı hata verdi, haber yazılı olarak iletiliyor.\n"
+        tg_send(f"⚠️ Haber değerlendirilemedi, yazılı olarak iletiliyor.\n"
                 f"📢 <b>{esc(item['kaynak'])}</b>\n<b>{esc(item['title'])}</b>\n🔗 {esc(item['url'])}\n"
                 f"<code>{esc(str(e))[:300]}</code>")
-        return f"hata: {e}"
+        return {"durum": "hata", "puan": 0}
+
+
+def video_fallback(job: dict, hata: str) -> None:
+    """Video birkaç denemede üretilemezse haberi yazılı olarak ilet."""
+    tg_send(job["head"] + job["uyari"]
+            + "\n\n⚠️ <i>Video üretilemedi; haber yazılı iletildi.</i>\n"
+            + f"<code>{esc(hata)[:300]}</code>")

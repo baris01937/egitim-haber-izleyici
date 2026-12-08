@@ -31,6 +31,8 @@ FAIL_ALERT_AFTER = 6    # bir kaynak art arda bu kadar kez hata verirse Telegram
 MAX_PER_RUN = 3         # bir çalışmada en fazla kaç haber için video/özet hazırlanır
 SURE_BUTCESI = 18 * 60  # sn; bu süre dolunca kuyrukta kalan haberler sonraki çalışmaya kalır
 ON_ELEME_PUAN = 5       # Gemini'nin başlığa verdiği ön puan bu ve üstüyse haber tam incelenir
+VIDEO_DENEME_SINIRI = 3   # render bu kadar kez başarısız olursa haber yazılı iletilir
+VIDEO_BEKLEME_SINIRI = 6  # araçlar bu kadar çalışma (≈1 saat) kurulamazsa haber yazılı iletilir
 RAPOR_SAATI = 20        # her gün bu saatten (TR) sonraki ilk çalışmada günlük rapor gönderilir
 UA = "Mozilla/5.0 (compatible; egitim-haber-izleyici/1.0)"
 TZ_TR = dt.timezone(dt.timedelta(hours=3))
@@ -251,11 +253,13 @@ def run() -> None:
     state = load_state()
     state.setdefault("seeded", [])
     state.setdefault("kuyruk", [])
+    state.setdefault("video_kuyruk", [])
 
     # Test: verilen haber linkini hiç görülmemiş say -> bu çalışmada gerçek akıştan geçer
+    # (test haberi günlük rapordaki sayılara katılmaz)
     test_url = os.environ.get("TEST_URL", "").strip()
+    tk = news_key(test_url) if test_url else None
     if test_url:
-        tk = news_key(test_url)
         once = len(state["seen"])
         state["seen"] = [u for u in state["seen"] if news_key(u) != tk]
         print(f"TEST: {tk} görülmemiş sayıldı ({once - len(state['seen'])} kayıt silindi).")
@@ -266,6 +270,7 @@ def run() -> None:
     if ist.get("tarih") != bugun:
         ist.clear()
         ist.update({"tarih": bugun, "yeni": 0, "video": 0, "ozet": 0, "hata": 0, "kaynak_hata": 0})
+    ist.pop("kontrol", None)  # eski sürümden kalan sayaç
 
     first_run = not state["seen"]
     seen = {news_key(u) for u in state["seen"]}
@@ -295,11 +300,14 @@ def run() -> None:
                 continue
             seen.add(k)
             state["seen"].append(k)
-            new_total += 1
+            test = k == tk
+            if not test:
+                new_total += 1
             s, hits = score(it["title"], kw)
-            print(f"  yeni [{s:+d}] {name}: {it['title'][:110]}")
+            print(f"  yeni [{s:+d}] {name}: {it['title'][:110]}{'  (TEST)' if test else ''}")
             if not seeding:
-                yeni.append({"kaynak": name, "title": it["title"], "url": it["url"], "score": s, "hits": hits})
+                yeni.append({"kaynak": name, "title": it["title"], "url": it["url"], "score": s, "hits": hits,
+                             **({"test": True} if test else {})})
         if seeding:
             state["seeded"].append(name)
             print(f"  {name}: ilk okuma, mevcut haberler bildirimsiz kaydedildi.")
@@ -335,25 +343,78 @@ def run() -> None:
         islenen = 0
         while state["kuyruk"] and islenen < MAX_PER_RUN and time.monotonic() - t0 < SURE_BUTCESI:
             item = state["kuyruk"].pop(0)
-            sonuc = pipeline.safe_handle(item)
+            r = pipeline.safe_prepare(item)
             islenen += 1
-            print(f"  -> {sonuc}")
-            if sonuc.startswith(("video", "özet")):
+            print(f"  -> {r['durum']} ({r['puan']}/10)")
+            sayma = not item.get("test")
+            if r["durum"] == "video":
+                state["video_kuyruk"].append(r["is"])  # video ikinci aşamada (araçlar kurulunca) üretilir
+            elif r["durum"] == "özet":
                 notified += 1
-            if sonuc.startswith("video"):
-                ist["video"] += 1
-            elif sonuc.startswith("özet"):
-                ist["ozet"] += 1
-            elif sonuc.startswith("hata"):
-                ist["hata"] += 1
+                ist["ozet"] += sayma
+            elif r["durum"] == "hata":
+                ist["hata"] += sayma
             save_state(state)
         if state["kuyruk"]:
             print(f"  Kuyrukta {len(state['kuyruk'])} haber kaldı; sonraki çalışmada işlenecek.")
+
+    # Video bekleyen iş varsa: GitHub'a "araçları kur ve videoyu üret" sinyali ver.
+    # Araç kurulumu uzun süre başarısız olursa (≈1 saat) haberi yazılı ilet, kuyruktan çıkar.
+    if state["video_kuyruk"]:
+        import pipeline
+        kalan = []
+        for job in state["video_kuyruk"]:
+            job["bekleme"] = job.get("bekleme", 0) + 1
+            if job["bekleme"] > VIDEO_BEKLEME_SINIRI:
+                pipeline.video_fallback(job, "araçlar uzun süre kurulamadı")
+                ist["hata"] += not job["haber"].get("test")
+            else:
+                kalan.append(job)
+        state["video_kuyruk"] = kalan
+    video_gerekli = bool(state["video_kuyruk"])
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"video={'true' if video_gerekli else 'false'}\n")
+    if video_gerekli:
+        print(f"  Video bekleyen haber: {len(state['video_kuyruk'])} -> araçlar kurulacak.")
 
     if not first_run:
         ist["yeni"] += new_total
     gunluk_rapor(state)
     print(f"{now} - yeni: {new_total}, bildirilen: {notified}, süre: {int(time.monotonic() - t0)} sn")
+    save_state(state)
+
+
+def run_videos() -> None:
+    """İkinci aşama (ffmpeg, edge-tts, Node kurulu): video kuyruğundaki işleri render edip gönderir."""
+    import pipeline
+    t0 = time.monotonic()
+    state = load_state()
+    ist = state.setdefault("istatistik", {})
+    for key in ("video", "hata"):
+        ist.setdefault(key, 0)
+    kuyruk = state.get("video_kuyruk", [])
+    while kuyruk and time.monotonic() - t0 < SURE_BUTCESI:
+        job = kuyruk[0]
+        title = job["haber"]["title"]
+        try:
+            pipeline.render_send(job)
+            kuyruk.pop(0)
+            ist["video"] += not job["haber"].get("test")
+            print(f"  -> video gönderildi: {title[:90]}")
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            job["deneme"] = job.get("deneme", 0) + 1
+            print(f"  -> video hatası ({job['deneme']}. deneme): {e}")
+            if job["deneme"] >= VIDEO_DENEME_SINIRI:
+                pipeline.video_fallback(job, str(e))
+                kuyruk.pop(0)
+                ist["hata"] += not job["haber"].get("test")
+            else:
+                save_state(state)
+                break  # araç/ağ sorunu olabilir: kalanları sonraki çalışmaya bırak
+        save_state(state)
     save_state(state)
 
 
@@ -379,6 +440,8 @@ def gunluk_rapor(state: dict) -> None:
         satirlar.append(f"🔴 Şu an okunamayan: {', '.join(sorunlu)}")
     if state.get("kuyruk"):
         satirlar.append(f"⏳ Sırada bekleyen haber: {len(state['kuyruk'])}")
+    if state.get("video_kuyruk"):
+        satirlar.append(f"🎬 Videosu hazırlanan haber: {len(state['video_kuyruk'])}")
     tg_send("\n".join(satirlar))
 
 
@@ -397,6 +460,8 @@ if __name__ == "__main__":
         sys.exit(run_test())
     if "--chat-id" in sys.argv:
         tg_chat_id()
+    elif "--video" in sys.argv:
+        run_videos()
     elif "--demo" in sys.argv:
         i = sys.argv.index("--demo")
         run_demo(sys.argv[i + 1], sys.argv[i + 2] if len(sys.argv) > i + 2 else "MEB")
