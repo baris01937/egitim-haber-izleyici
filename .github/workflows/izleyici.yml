@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main   # sırada bekleyen çalışma da en güncel durum dosyasıyla başlasın (çakışma olmasın)
 
       - uses: actions/setup-node@v5
         with:
@@ -60,6 +62,10 @@ jobs:
             echo "Yeni haber yok, kayıt gerekmiyor."
           else
             git commit -m "Görülen haberler güncellendi"
-            git pull --rebase --autostash || true
+            if ! git pull --rebase --autostash; then
+              git rebase --abort || true
+              echo "::warning::Durum dosyası çakıştı; bu çalışmanın kaydı atlandı (sonraki çalışma telafi eder)."
+              exit 0
+            fi
             git push
           fi
