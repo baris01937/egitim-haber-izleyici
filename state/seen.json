@@ -647,7 +647,8 @@
   "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulunun-onerisiyle-hayata-gecirilen-universite-hastaneleri-koordinasyon-komitesi-cumhurbaskani-karari-ile-kuruldu-AZSlR",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261208-1.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261208-2.htm",
-  "odsgm.meb.gov.tr/icerik/1782"
+  "odsgm.meb.gov.tr/icerik/1782",
+  "meb.gov.tr/duyuru/42792"
  ],
  "fails": {
   "MEB": 0,
@@ -667,7 +668,7 @@
  "istatistik": {
   "tarih": "2026-12-08",
   "kontrol": 7,
-  "yeni": 1,
+  "yeni": 2,
   "video": 1,
   "ozet": 0,
   "hata": 0,
