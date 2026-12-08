@@ -658,7 +658,7 @@
   "ÖDSGM": 0,
   "ÖSYM": 0,
   "YÖK": 0,
-  "Resmî Gazete": 0
+  "Resmî Gazete": 1
  },
  "seeded": [
   "MEB",
@@ -675,6 +675,6 @@
   "video": 1,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 3
+  "kaynak_hata": 4
  }
 }
