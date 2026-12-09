@@ -30,7 +30,7 @@ jobs:
           python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
 
       - name: HyperFrames önbelleği
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.npm
@@ -49,7 +49,7 @@ jobs:
 
       - name: Videoyu indirilebilir yap
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: video
           path: out/*/video.mp4
