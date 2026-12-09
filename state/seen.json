@@ -653,7 +653,8 @@
   "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-baskani-ozvar-turk-dunyasi-yuksekogretim-alanini-somut-projelerle-guclendirecegiz-CkU62",
   "meb.gov.tr/haber/42800",
   "odsgm.meb.gov.tr/icerik/1782",
-  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261209-2.htm"
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261209-2.htm",
+  "https://www.osym.gov.tr/e-tep-20264-sinav-sonuclari-aciklandi"
  ],
  "fails": {
   "MEB": 0,
@@ -672,7 +673,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-09",
-  "yeni": 1,
+  "yeni": 2,
   "video": 0,
   "ozet": 0,
   "hata": 0,
