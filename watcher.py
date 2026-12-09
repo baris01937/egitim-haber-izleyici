@@ -19,6 +19,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -42,11 +43,23 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 # ---------------------------------------------------------------- yardımcılar
-def fetch(url: str, timeout: int = 30) -> str:
+def fetch(url: str, timeout: int = 25, tries: int = 3) -> str:
+    """Sayfayı indirir. Devlet sitelerinde ara sıra görülen geçici hatalar (SSL el sıkışması zaman aşımı,
+    bağlantı kopması, 5xx) için birkaç saniye bekleyip yeniden dener; 404 gibi kalıcı hatalarda denemez."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "tr-TR,tr;q=0.9"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = r.read()
-        charset = r.headers.get_content_charset()
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read()
+                charset = r.headers.get_content_charset()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
+            if attempt == tries - 1:
+                raise
+        time.sleep(4 * (attempt + 1))
     for enc in [charset, "utf-8", "cp1254"]:
         if not enc:
             continue
