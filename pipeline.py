@@ -36,25 +36,25 @@ PDF_SINIRI = 15 * 1024 * 1024  # bundan büyük PDF'ler Gemini'ye gönderilmez (
 
 
 def pdf_bytes(url: str) -> bytes | None:
-    """Haber linki bir PDF ise dosyayı indir (MEB duyurularının çoğu doğrudan PDF)."""
+    """Haber linki bir PDF ise dosyayı indirmeyi bir kez dener.
+    MEB dosya indirmelerinde bot koruması (JavaScript doğrulama sayfası) kullanabiliyor; bu korumayı aşmaya
+    çalışmayız. PDF gelmezse None döner ve haber 'içerik okunamadı' uyarısıyla yazılı iletilir."""
     if not re.search(r"\.pdf($|\?)", url, re.I):
         return None
-    import time
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; egitim-haber-izleyici/1.0)"})
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=40) as r:
-                data = r.read(PDF_SINIRI + 1)
-            if len(data) > PDF_SINIRI or not data.startswith(b"%PDF"):
-                print(f"  PDF kullanılamadı ({len(data)} bayt); yalnızca başlıkla devam")
-                return None
-            print(f"  PDF indirildi ({len(data) // 1024} KB), Gemini'ye eklenecek")
-            return data
-        except Exception as e:
-            if attempt == 2:
-                print(f"  PDF indirilemedi ({e}); yalnızca başlıkla devam")
-                return None
-            time.sleep(4 * (attempt + 1))
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; egitim-haber-izleyici/1.0)",
+                                               "Accept": "application/pdf"})
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r:
+            data = r.read(PDF_SINIRI + 1)
+    except Exception as e:
+        print(f"  PDF indirilemedi ({e})")
+        return None
+    if data.startswith(b"%PDF") and len(data) <= PDF_SINIRI:
+        print(f"  PDF indirildi ({len(data) // 1024} KB), Gemini'ye eklenecek")
+        return data
+    neden = "site doğrulama sayfası döndürdü (bot koruması)" if b"<script" in data[:400] else f"{len(data)} bayt, PDF değil"
+    print(f"  PDF alınamadı: {neden}")
+    return None
 
 
 # ---------------------------------------------------------------- telegram video
@@ -94,7 +94,13 @@ def prepare(item: dict, force_video: bool = False) -> dict:
     pdf = pdf_bytes(url)
     metin = "" if pdf else article_text(url)
     if not pdf and len(metin) < 80:
-        metin = title  # metni okunamayan dosya vb. ise en azından başlıkla çalış
+        # İçerik okunamadı (PDF indirilemedi, sayfa boş vb.). Yalnızca başlıkla senaryo yazdırmak bilgi uydurmaya
+        # yol açar; bu yüzden video üretme, haberi linkiyle yazılı ilet.
+        print(f"  İçerik okunamadı, video üretilmeyecek: {title[:90]}")
+        tg_send(f"📢 <b>{esc(kaynak)}</b>\n<b>{esc(title)}</b>\n\n"
+                f"⚠️ <i>Duyurunun içeriği otomatik okunamadı; video üretilmedi. Lütfen linkten kontrol edin.</i>\n\n"
+                f"🔗 {esc(url)}")
+        return {"durum": "özet", "puan": int(item.get("on_puan", 0))}
     a = gemini.analyze(kaynak, title, url, metin, pdf)
     puan = int(a.get("puan", 0))
     print(f"  Gemini [{puan}/10] {title[:90]} — {a.get('neden', '')[:120]}")

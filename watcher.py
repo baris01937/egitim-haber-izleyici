@@ -486,9 +486,14 @@ def gunluk_rapor(state: dict) -> None:
 def run_demo(url: str, kaynak: str) -> None:
     """Belirli bir haber linki için uçtan uca video üret ve Telegram'a gönder (puandan bağımsız)."""
     import pipeline
-    page = fetch(url)
-    m = re.search(r"(?is)<title>(.*?)</title>", page)  # sitelerde <h1> genelde kurum adı; <title> haber başlığı
-    title = clean(m.group(1)).split(" | ")[0].strip() if m else url
+    if re.search(r"\.pdf($|\?)", url, re.I):  # PDF duyuru: başlığı dosya adından çıkar
+        ad = urllib.parse.unquote(url.split("?")[0].rsplit("/", 1)[-1])[:-4]
+        ad = re.sub(r"^[0-9a-f]{20,}_", "", ad)  # MEB'in dosya adının başına eklediği kodu at
+        title = ad.replace("_", " ").replace("-", " ").strip() or url
+    else:
+        page = fetch(url)
+        m = re.search(r"(?is)<title>(.*?)</title>", page)  # sitelerde <h1> genelde kurum adı; <title> haber başlığı
+        title = clean(m.group(1)).split(" | ")[0].strip() if m else url
     print(pipeline.handle({"kaynak": kaynak, "title": title, "url": url, "score": 0, "hits": []},
                           force_video=True))
 
