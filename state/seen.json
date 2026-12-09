@@ -654,7 +654,12 @@
   "meb.gov.tr/haber/42800",
   "odsgm.meb.gov.tr/icerik/1782",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261209-2.htm",
-  "https://www.osym.gov.tr/e-tep-20264-sinav-sonuclari-aciklandi"
+  "https://www.osym.gov.tr/e-tep-20264-sinav-sonuclari-aciklandi",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-1.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-9.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-10.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-11.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm"
  ],
  "fails": {
   "MEB": 0,
@@ -672,12 +677,12 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-09",
-  "yeni": 2,
+  "tarih": "2026-12-10",
+  "yeni": 5,
   "video": 0,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 5
+  "kaynak_hata": 0
  },
  "son_rapor": "2026-12-09",
  "video_kuyruk": []
