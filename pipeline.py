@@ -32,6 +32,31 @@ def article_text(url: str) -> str:
     return text[:15000]
 
 
+PDF_SINIRI = 15 * 1024 * 1024  # bundan büyük PDF'ler Gemini'ye gönderilmez (yalnızca başlıkla çalışılır)
+
+
+def pdf_bytes(url: str) -> bytes | None:
+    """Haber linki bir PDF ise dosyayı indir (MEB duyurularının çoğu doğrudan PDF)."""
+    if not re.search(r"\.pdf($|\?)", url, re.I):
+        return None
+    import time
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; egitim-haber-izleyici/1.0)"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                data = r.read(PDF_SINIRI + 1)
+            if len(data) > PDF_SINIRI or not data.startswith(b"%PDF"):
+                print(f"  PDF kullanılamadı ({len(data)} bayt); yalnızca başlıkla devam")
+                return None
+            print(f"  PDF indirildi ({len(data) // 1024} KB), Gemini'ye eklenecek")
+            return data
+        except Exception as e:
+            if attempt == 2:
+                print(f"  PDF indirilemedi ({e}); yalnızca başlıkla devam")
+                return None
+            time.sleep(4 * (attempt + 1))
+
+
 # ---------------------------------------------------------------- telegram video
 def tg_send_video(path: Path, caption: str) -> bool:
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
@@ -66,10 +91,11 @@ def prepare(item: dict, force_video: bool = False) -> dict:
     """item: {"kaynak","title","url","score","hits"}.
     Döner: {"durum": "atlandı"|"özet"|"video", "puan": int, "is": video iş paketi (yalnızca video ise)}"""
     kaynak, title, url = item["kaynak"], item["title"], item["url"]
-    metin = article_text(url)
-    if len(metin) < 80:
-        metin = title  # PDF vb. ise en azından başlıkla çalış
-    a = gemini.analyze(kaynak, title, url, metin)
+    pdf = pdf_bytes(url)
+    metin = "" if pdf else article_text(url)
+    if not pdf and len(metin) < 80:
+        metin = title  # metni okunamayan dosya vb. ise en azından başlıkla çalış
+    a = gemini.analyze(kaynak, title, url, metin, pdf)
     puan = int(a.get("puan", 0))
     print(f"  Gemini [{puan}/10] {title[:90]} — {a.get('neden', '')[:120]}")
 
@@ -83,7 +109,7 @@ def prepare(item: dict, force_video: bool = False) -> dict:
         tg_send(head + "\n\n<i>(Video üretilmedi: önem puanı düşük.)</i>")
         return {"durum": "özet", "puan": puan}
 
-    k = gemini.verify(metin, a)
+    k = gemini.verify(metin, a, pdf)
     uyari = ""
     if not k.get("dogru", True):
         uyari = "\n\n⚠️ <b>Kontrol uyarısı</b> (yayınlamadan önce bak):\n" + "\n".join(

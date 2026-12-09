@@ -43,10 +43,11 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 # ---------------------------------------------------------------- yardımcılar
-def fetch(url: str, timeout: int = 25, tries: int = 3) -> str:
+def fetch(url: str, timeout: int = 25, tries: int = 3, data: bytes | None = None, headers: dict | None = None) -> str:
     """Sayfayı indirir. Devlet sitelerinde ara sıra görülen geçici hatalar (SSL el sıkışması zaman aşımı,
     bağlantı kopması, 5xx) için birkaç saniye bekleyip yeniden dener; 404 gibi kalıcı hatalarda denemez."""
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "tr-TR,tr;q=0.9"})
+    req = urllib.request.Request(url, data=data,
+                                 headers={"User-Agent": UA, "Accept-Language": "tr-TR,tr;q=0.9", **(headers or {})})
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -96,12 +97,33 @@ def collect(base: str, pages: list[str], href_re: str, min_len: int = 15) -> lis
 
 # ---------------------------------------------------------------- kaynaklar
 def src_meb():
-    return collect(
-        "https://www.meb.gov.tr/",
-        ["https://www.meb.gov.tr/", "https://www.meb.gov.tr/meb_duyuruindex.php",
-         "https://www.meb.gov.tr/meb_haberindex.php"],
-        r"/(haber|duyuru)/\d+(/tr)?$",
-    )
+    # Ana sayfadaki haberler (il/ilçe haberleri dahil)
+    return collect("https://www.meb.gov.tr/", ["https://www.meb.gov.tr/"], r"/(haber|duyuru)/\d+(/tr)?$")
+
+
+def _meb_liste(sayfa: str, ajax: str, ekstra: dict, adet: int = 25) -> list[dict]:
+    """MEB liste sayfaları içeriği JavaScript ile ...index_ajax.php adresinden çekiyor (DataTables).
+    Aynı isteği doğrudan atıp en yeni kayıtları alırız."""
+    form = {"draw": "1", "start": "0", "length": str(adet), "order[0][column]": "0", "order[0][dir]": "desc",
+            "columns[0][data]": "ISLEMSAAT", "columns[1][data]": "BASLIK", "search[value]": "", **ekstra}
+    raw = fetch(ajax, data=urllib.parse.urlencode(form).encode(),
+                headers={"X-Requested-With": "XMLHttpRequest", "Referer": sayfa})
+    items = []
+    for r in json.loads(raw.lstrip("﻿")).get("data", []):
+        link = (r.get("LINK") or "").strip()
+        title = clean(r.get("BASLIK") or "")
+        if link and title:
+            items.append({"url": urllib.parse.urljoin("https://www.meb.gov.tr/", link), "title": title})
+    return items
+
+
+def src_meb_duyuru():
+    # Bakanlığın resmi Duyurular listesi (sınav takvimleri, kılavuzlar, burslar; çoğu ana sayfada görünmez)
+    # ve Basın Açıklamaları (ör. okul tatili kararları).
+    return (_meb_liste("https://www.meb.gov.tr/meb_duyuruindex.php",
+                       "https://www.meb.gov.tr/meb_duyuruindex_ajax.php", {"kategori": "4"})
+            + _meb_liste("https://www.meb.gov.tr/meb_haberindex.php?KATEGORI=286",
+                         "https://www.meb.gov.tr/meb_haberindex_ajax.php", {"kategori": "286", "dil": "tr"}, adet=10))
 
 
 def src_odsgm():
@@ -148,6 +170,7 @@ def src_resmigazete():
 
 SOURCES = {
     "MEB": src_meb,
+    "MEB Duyuru": src_meb_duyuru,
     "ÖDSGM": src_odsgm,
     "ÖSYM": src_osym,
     "YÖK": src_yok,
@@ -288,7 +311,7 @@ def run() -> None:
     first_run = not state["seen"]
     seen = {news_key(u) for u in state["seen"]}
     now = dt.datetime.now(TZ_TR).strftime("%d.%m.%Y %H:%M")
-    notified = new_total = 0
+    notified = new_total = gercek_yeni = 0
     yeni: list[dict] = []
 
     for name, fn in SOURCES.items():
@@ -301,7 +324,8 @@ def run() -> None:
         except Exception as e:
             n = state["fails"].get(name, 0) + 1
             state["fails"][name] = n
-            ist["kaynak_hata"] += 1
+            if n == 2:  # yalnızca 10 dakikadan uzun süren kesintiler sayılır (tek seferlik aksaklık değil)
+                ist["kaynak_hata"] += 1
             print(f"❌ {name}: {e} (art arda {n}. hata)")
             if n == FAIL_ALERT_AFTER:
                 tg_send(f"⚠️ <b>{esc(name)}</b> kaynağı art arda {n} kez okunamadı.\n<code>{esc(str(e))[:300]}</code>")
@@ -316,6 +340,8 @@ def run() -> None:
             test = k == tk
             if not test:
                 new_total += 1
+                if not seeding:  # ilk okumada sessizce kaydedilen eski haberler rapora sayılmaz
+                    gercek_yeni += 1
             s, hits = score(it["title"], kw)
             print(f"  yeni [{s:+d}] {name}: {it['title'][:110]}{'  (TEST)' if test else ''}")
             if not seeding:
@@ -391,8 +417,7 @@ def run() -> None:
     if video_gerekli:
         print(f"  Video bekleyen haber: {len(state['video_kuyruk'])} -> araçlar kurulacak.")
 
-    if not first_run:
-        ist["yeni"] += new_total
+    ist["yeni"] += gercek_yeni
     gunluk_rapor(state)
     print(f"{now} - yeni: {new_total}, bildirilen: {notified}, süre: {int(time.monotonic() - t0)} sn")
     save_state(state)
@@ -447,7 +472,7 @@ def gunluk_rapor(state: dict) -> None:
         f"🕗 Son kontrol: {simdi.strftime('%H:%M')} (sistem 10 dakikada bir çalışıyor)",
         f"📰 Yeni haber: {ist['yeni']}",
         f"🎬 Video: {ist['video']} · 📝 Özet: {ist['ozet']}",
-        f"⚠️ Video hattı hatası: {ist['hata']} · Site okuma hatası: {ist['kaynak_hata']}",
+        f"⚠️ Video hattı hatası: {ist['hata']} · Site kesintisi (10 dk+): {ist['kaynak_hata']}",
     ]
     if sorunlu:
         satirlar.append(f"🔴 Şu an okunamayan: {', '.join(sorunlu)}")

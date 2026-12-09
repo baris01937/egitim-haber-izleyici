@@ -23,10 +23,10 @@ W, H = 1080, 1920
 TAIL = 1.2  # seslendirme bittikten sonra son karenin bekleme süresi
 
 ETIKET = {
-    "MEB": "MEB", "ÖDSGM": "MEB · ÖDSGM", "ÖSYM": "ÖSYM", "YÖK": "YÖK", "Resmî Gazete": "RESMÎ GAZETE",
+    "MEB": "MEB", "MEB Duyuru": "MEB DUYURU", "ÖDSGM": "MEB · ÖDSGM", "ÖSYM": "ÖSYM", "YÖK": "YÖK", "Resmî Gazete": "RESMÎ GAZETE",
 }
 VARSAYILAN_SITE = {
-    "MEB": "meb.gov.tr", "ÖDSGM": "odsgm.meb.gov.tr", "ÖSYM": "osym.gov.tr",
+    "MEB": "meb.gov.tr", "MEB Duyuru": "meb.gov.tr", "ÖDSGM": "odsgm.meb.gov.tr", "ÖSYM": "osym.gov.tr",
     "YÖK": "yok.gov.tr", "Resmî Gazete": "resmigazete.gov.tr",
 }
 # Seslendirmede alan adlarının doğal okunuşu

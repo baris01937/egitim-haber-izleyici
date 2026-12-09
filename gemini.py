@@ -79,10 +79,10 @@ def models() -> list[str]:
     return _models_cache
 
 
-def _call(m: str, prompt: str, gen: dict) -> dict:
+def _call(m: str, prompt: str, gen: dict, ekler: list | None = None) -> dict:
     # Düşünen modellerde düşünmeyi kıs (hızlı + kotayı az harcar). Ayar tanınmazsa (HTTP 400) ayarsız dene.
     for t in ({"thinkingLevel": "low"}, {"thinkingBudget": 512}, None):
-        body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        body = {"contents": [{"role": "user", "parts": [{"text": prompt}] + (ekler or [])}],
                 "generationConfig": {**gen, **({"thinkingConfig": t} if t else {})}}
         try:
             return _req(f"models/{m}:generateContent", body)
@@ -92,7 +92,7 @@ def _call(m: str, prompt: str, gen: dict) -> dict:
     raise RuntimeError("ulaşılamaz")
 
 
-def ask_json(prompt: str, schema: dict) -> dict:
+def ask_json(prompt: str, schema: dict, ekler: list | None = None) -> dict:
     global _working
     gen = {"temperature": 0.3, "responseMimeType": "application/json", "responseSchema": schema}
     sira = models()
@@ -101,7 +101,7 @@ def ask_json(prompt: str, schema: dict) -> dict:
     hatalar = []
     for m in sira:
         try:
-            r = _call(m, prompt, gen)
+            r = _call(m, prompt, gen, ekler)
         except (GeminiBusy, GeminiHTTPError) as e:
             print(f"  {m} kullanılamadı ({str(e)[:120]}); sıradaki model deneniyor")
             hatalar.append(f"{m}: {str(e)[:80]}")
@@ -200,15 +200,27 @@ SENARYO:
 """
 
 
-def analyze(kaynak: str, baslik: str, url: str, metin: str) -> dict:
-    return ask_json(ANALIZ_PROMPT.format(kaynak=kaynak, baslik=baslik, url=url, metin=metin[:15000]),
-                    ANALIZ_SEMA)
+def pdf_eki(pdf: bytes | None) -> list:
+    """Duyuru PDF ise dosyanın kendisi Gemini'ye eklenir (Gemini PDF okuyabiliyor)."""
+    if not pdf:
+        return []
+    import base64
+    return [{"inline_data": {"mime_type": "application/pdf", "data": base64.b64encode(pdf).decode()}}]
 
 
-def verify(metin: str, senaryo: dict) -> dict:
+def analyze(kaynak: str, baslik: str, url: str, metin: str, pdf: bytes | None = None) -> dict:
+    if pdf:
+        metin = "(Duyurunun tam metni ekteki PDF dosyasıdır; bilgileri oradan al.)"
+    return ask_json(ANALIZ_PROMPT.format(kaynak=kaynak, baslik=baslik, url=url, metin=metin[:15000]), ANALIZ_SEMA,
+                    pdf_eki(pdf))
+
+
+def verify(metin: str, senaryo: dict, pdf: bytes | None = None) -> dict:
     s = json.dumps({k: senaryo[k] for k in ("baslik", "kanca", "maddeler", "kapanis", "ig_aciklama") if k in senaryo},
                    ensure_ascii=False, indent=1)
-    return ask_json(KONTROL_PROMPT.format(metin=metin[:15000], senaryo=s), KONTROL_SEMA)
+    if pdf:
+        metin = "(Haberin tam metni ekteki PDF dosyasıdır.)"
+    return ask_json(KONTROL_PROMPT.format(metin=metin[:15000], senaryo=s), KONTROL_SEMA, pdf_eki(pdf))
 
 
 # ---------------------------------------------------------------- toplu ön eleme
