@@ -657,7 +657,7 @@
   "https://www.osym.gov.tr/e-tep-20264-sinav-sonuclari-aciklandi"
  ],
  "fails": {
-  "MEB": 0,
+  "MEB": 1,
   "ÖDSGM": 0,
   "ÖSYM": 0,
   "YÖK": 0,
@@ -677,7 +677,7 @@
   "video": 0,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 2
+  "kaynak_hata": 3
  },
  "son_rapor": "2026-12-08",
  "video_kuyruk": []
