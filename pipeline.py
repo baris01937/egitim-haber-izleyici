@@ -93,15 +93,13 @@ def prepare(item: dict, force_video: bool = False) -> dict:
     kaynak, title, url = item["kaynak"], item["title"], item["url"]
     pdf = pdf_bytes(url)
     metin = "" if pdf else article_text(url)
-    if not pdf and len(metin) < 80:
-        # İçerik okunamadı (PDF indirilemedi, sayfa boş vb.). Yalnızca başlıkla senaryo yazdırmak bilgi uydurmaya
-        # yol açar; bu yüzden video üretme, haberi linkiyle yazılı ilet.
-        print(f"  İçerik okunamadı, video üretilmeyecek: {title[:90]}")
-        tg_send(f"📢 <b>{esc(kaynak)}</b>\n<b>{esc(title)}</b>\n\n"
-                f"⚠️ <i>Duyurunun içeriği otomatik okunamadı; video üretilmedi. Lütfen linkten kontrol edin.</i>\n\n"
-                f"🔗 {esc(url)}")
-        return {"durum": "özet", "puan": int(item.get("on_puan", 0))}
-    a = gemini.analyze(kaynak, title, url, metin, pdf)
+    # İçerik okunamadıysa (PDF indirilemedi, sayfa boş vb.) yine video üretilir; ama Gemini yalnızca başlığı
+    # kullanır ve hiçbir ayrıntı uydurmaz (başlık modu). Mesajda bu durum açıkça belirtilir.
+    baslik_modu = not pdf and len(metin) < 80
+    if baslik_modu:
+        print(f"  İçerik okunamadı, yalnızca başlıkla devam (başlık modu): {title[:90]}")
+        metin = f"(Duyurunun içeriği okunamadı. Bilinen tek bilgi başlıktır: {title})"
+    a = gemini.analyze(kaynak, title, url, metin, pdf, baslik_modu=baslik_modu)
     puan = int(a.get("puan", 0))
     print(f"  Gemini [{puan}/10] {title[:90]} — {a.get('neden', '')[:120]}")
 
@@ -110,6 +108,9 @@ def prepare(item: dict, force_video: bool = False) -> dict:
 
     head = (f"📢 <b>{esc(kaynak)}</b> · önem {puan}/10\n<b>{esc(title)}</b>\n\n"
             f"📝 {esc(a.get('ozet', ''))}\n\n🔗 {esc(url)}")
+    if baslik_modu:
+        head += ("\n\n⚠️ <b>İçerik okunamadı:</b> <i>duyurunun metni/PDF'i otomatik açılamadı; video yalnızca "
+                 "başlığa dayanıyor ve tarih/ayrıntı içermez. Paylaşmadan önce linkten kontrol et.</i>")
 
     if puan < VIDEO_PUAN and not force_video:
         tg_send(head + "\n\n<i>(Video üretilmedi: önem puanı düşük.)</i>")

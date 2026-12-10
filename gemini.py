@@ -208,11 +208,27 @@ def pdf_eki(pdf: bytes | None) -> list:
     return [{"inline_data": {"mime_type": "application/pdf", "data": base64.b64encode(pdf).decode()}}]
 
 
-def analyze(kaynak: str, baslik: str, url: str, metin: str, pdf: bytes | None = None) -> dict:
+BASLIK_MODU_KURALI = """
+
+ÖZEL DURUM — İÇERİK OKUNAMADI:
+Bu duyurunun içeriği (PDF/sayfa) otomatik okunamadı; elinde YALNIZCA başlık var. Bu yüzden:
+- Başlıkta açıkça yazmayan HİÇBİR tarih, saat, sayı, sınav adı, kural veya ayrıntı yazma. Tahmin etme.
+- Video, duyurunun yayımlandığını haber versin ve velileri resmi metni incelemeye yönlendirsin.
+- Maddeler yalnızca şunlardan oluşabilir: başlıktaki bilginin sade anlatımı, duyurunun kimleri ilgilendirebileceğine
+  dair başlıktan çıkan genel bir ifade, "ayrıntılar resmi duyuruda" gibi yönlendirme ve genel tavsiye
+  (ör. "Takvimi çocuğunuzla birlikte incelemenizi öneririz").
+- 2-3 madde yeterli. Instagram açıklaması da aynı kurala uysun.
+"""
+
+
+def analyze(kaynak: str, baslik: str, url: str, metin: str, pdf: bytes | None = None,
+            baslik_modu: bool = False) -> dict:
     if pdf:
         metin = "(Duyurunun tam metni ekteki PDF dosyasıdır; bilgileri oradan al.)"
-    return ask_json(ANALIZ_PROMPT.format(kaynak=kaynak, baslik=baslik, url=url, metin=metin[:15000]), ANALIZ_SEMA,
-                    pdf_eki(pdf))
+    prompt = ANALIZ_PROMPT.format(kaynak=kaynak, baslik=baslik, url=url, metin=metin[:15000])
+    if baslik_modu:
+        prompt += BASLIK_MODU_KURALI
+    return ask_json(prompt, ANALIZ_SEMA, pdf_eki(pdf))
 
 
 def verify(metin: str, senaryo: dict, pdf: bytes | None = None) -> dict:
