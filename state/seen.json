@@ -694,7 +694,8 @@
   "meb.gov.tr/haber/40441",
   "meb.gov.tr/haber/40315",
   "https://www.osym.gov.tr/2026-guy2-sinav-sonuclari-aciklandi",
-  "https://www.yok.gov.tr/tr/news/evrenin-sirlarini-arastiran-dort-turk-kadin-bilim-insani-dunyaya-damga-vurdu-lDeQB"
+  "https://www.yok.gov.tr/tr/news/evrenin-sirlarini-arastiran-dort-turk-kadin-bilim-insani-dunyaya-damga-vurdu-lDeQB",
+  "meb.gov.tr/haber/42806"
  ],
  "fails": {
   "MEB": 0,
@@ -715,7 +716,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-10",
-  "yeni": 7,
+  "yeni": 8,
   "video": 0,
   "ozet": 0,
   "hata": 0,
