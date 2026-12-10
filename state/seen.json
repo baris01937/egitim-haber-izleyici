@@ -692,7 +692,8 @@
   "meb.gov.tr/haber/40462",
   "meb.gov.tr/haber/40451",
   "meb.gov.tr/haber/40441",
-  "meb.gov.tr/haber/40315"
+  "meb.gov.tr/haber/40315",
+  "https://www.osym.gov.tr/2026-guy2-sinav-sonuclari-aciklandi"
  ],
  "fails": {
   "MEB": 0,
@@ -713,7 +714,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-10",
-  "yeni": 5,
+  "yeni": 6,
   "video": 0,
   "ozet": 0,
   "hata": 0,
