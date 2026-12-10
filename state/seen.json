@@ -697,7 +697,14 @@
   "https://www.yok.gov.tr/tr/news/evrenin-sirlarini-arastiran-dort-turk-kadin-bilim-insani-dunyaya-damga-vurdu-lDeQB",
   "meb.gov.tr/haber/42806",
   "https://www.osym.gov.tr/2027-kaymakamlik-on-basvuru-sonuclarinin-aciklanmasi-ve-nihai-basvurularin-alinmasi",
-  "odsgm.meb.gov.tr/icerik/1795"
+  "odsgm.meb.gov.tr/icerik/1795",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-9.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-10.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-11.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-12.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-13.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-14.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-15.htm"
  ],
  "fails": {
   "MEB": 0,
@@ -717,8 +724,8 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-10",
-  "yeni": 10,
+  "tarih": "2026-12-11",
+  "yeni": 7,
   "video": 0,
   "ozet": 0,
   "hata": 0,
