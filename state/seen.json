@@ -710,7 +710,8 @@
   "https://www.osym.gov.tr/2026-dus-2-donem-tercih-kilavuzu-ve-tablolar",
   "https://www.osym.gov.tr/2026-eus-tercihlerin-alinmasi",
   "https://www.osym.gov.tr/2026-eus-tercih-kilavuzu-ve-tablolar",
-  "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-baskani-ozvardan-universitelere-sehirlerinizi-dinleyin-cagrisi-heUFX"
+  "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-baskani-ozvardan-universitelere-sehirlerinizi-dinleyin-cagrisi-heUFX",
+  "meb.gov.tr/haber/42824"
  ],
  "fails": {
   "MEB": 0,
@@ -731,7 +732,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-11",
-  "yeni": 13,
+  "yeni": 14,
   "video": 0,
   "ozet": 0,
   "hata": 0,
