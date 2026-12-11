@@ -705,7 +705,11 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-13.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-14.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-15.htm",
-  "meb.gov.tr/haber/42817"
+  "meb.gov.tr/haber/42817",
+  "https://www.osym.gov.tr/2026-dus-2-donem-tercihlerin-alinmasi",
+  "https://www.osym.gov.tr/2026-dus-2-donem-tercih-kilavuzu-ve-tablolar",
+  "https://www.osym.gov.tr/2026-eus-tercihlerin-alinmasi",
+  "https://www.osym.gov.tr/2026-eus-tercih-kilavuzu-ve-tablolar"
  ],
  "fails": {
   "MEB": 0,
@@ -726,7 +730,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-11",
-  "yeni": 8,
+  "yeni": 12,
   "video": 0,
   "ozet": 0,
   "hata": 0,
