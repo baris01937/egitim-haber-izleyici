@@ -716,12 +716,12 @@
   "meb.gov.tr/haber/42830"
  ],
  "fails": {
-  "MEB": 0,
-  "ÖDSGM": 0,
+  "MEB": 1,
+  "ÖDSGM": 1,
   "ÖSYM": 0,
   "YÖK": 0,
-  "Resmî Gazete": 22,
-  "MEB Duyuru": 0
+  "Resmî Gazete": 23,
+  "MEB Duyuru": 1
  },
  "seeded": [
   "MEB",
