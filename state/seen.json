@@ -713,14 +713,15 @@
   "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-baskani-ozvardan-universitelere-sehirlerinizi-dinleyin-cagrisi-heUFX",
   "meb.gov.tr/haber/42824",
   "meb.gov.tr/haber/42829",
-  "meb.gov.tr/haber/42830"
+  "meb.gov.tr/haber/42830",
+  "meb.gov.tr/haber/42835"
  ],
  "fails": {
   "MEB": 0,
   "ÖDSGM": 0,
   "ÖSYM": 0,
   "YÖK": 0,
-  "Resmî Gazete": 55,
+  "Resmî Gazete": 56,
   "MEB Duyuru": 0
  },
  "seeded": [
@@ -734,7 +735,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-12",
-  "yeni": 0,
+  "yeni": 1,
   "video": 0,
   "ozet": 0,
   "hata": 0,
