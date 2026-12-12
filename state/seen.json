@@ -717,12 +717,12 @@
   "meb.gov.tr/haber/42835"
  ],
  "fails": {
-  "MEB": 1,
+  "MEB": 0,
   "ÖDSGM": 0,
   "ÖSYM": 0,
   "YÖK": 0,
-  "Resmî Gazete": 91,
-  "MEB Duyuru": 1
+  "Resmî Gazete": 92,
+  "MEB Duyuru": 0
  },
  "seeded": [
   "MEB",
