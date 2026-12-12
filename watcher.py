@@ -160,12 +160,17 @@ def src_yok():
 
 
 def src_resmigazete():
-    return collect(
+    # Maddeler .htm ya da doğrudan .pdf olabilir (bazı günler tamamı PDF). "-N" eki olmayan
+    # 20261212.pdf gazetenin bütünüdür, alınmaz.
+    items = collect(
         "https://www.resmigazete.gov.tr/",
         ["https://www.resmigazete.gov.tr/"],
-        r"/eskiler/\d{4}/\d{2}/\d{8}-\d+\.htm$",
+        r"/eskiler/\d{4}/\d{2}/\d{8}-\d+\.(?:htm|pdf)$",
         min_len=10,
     )
+    for it in items:
+        it["title"] = it["title"].lstrip("–—- ")
+    return items
 
 
 SOURCES = {
