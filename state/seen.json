@@ -720,7 +720,15 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261213-1.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261213-2.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261213-3.pdf",
-  "meb.gov.tr/haber/42840"
+  "meb.gov.tr/haber/42840",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-1.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-2.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-3.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-4.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-5.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-6.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-7.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-8.pdf"
  ],
  "fails": {
   "MEB": 0,
@@ -740,12 +748,12 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-13",
-  "yeni": 6,
+  "tarih": "2026-12-14",
+  "yeni": 8,
   "video": 0,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 1
+  "kaynak_hata": 0
  },
  "son_rapor": "2026-12-13",
  "video_kuyruk": []
