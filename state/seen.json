@@ -729,7 +729,17 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-6.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-7.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-8.pdf",
-  "https://www.yok.gov.tr/tr/news/uluslararasi-ogrenciler-icin-dijital-donem-sSK90"
+  "https://www.yok.gov.tr/tr/news/uluslararasi-ogrenciler-icin-dijital-donem-sSK90",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-1.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-2.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-3.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-4.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-5.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-6.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-7.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-8.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-9.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-10.pdf"
  ],
  "fails": {
   "MEB": 0,
@@ -749,8 +759,8 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-14",
-  "yeni": 9,
+  "tarih": "2026-12-15",
+  "yeni": 10,
   "video": 0,
   "ozet": 0,
   "hata": 0,
