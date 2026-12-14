@@ -728,14 +728,15 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-5.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-6.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-7.pdf",
-  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-8.pdf"
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261214-8.pdf",
+  "https://www.yok.gov.tr/tr/news/uluslararasi-ogrenciler-icin-dijital-donem-sSK90"
  ],
  "fails": {
   "MEB": 0,
   "ÖDSGM": 0,
   "ÖSYM": 0,
   "YÖK": 0,
-  "Resmî Gazete": 0,
+  "Resmî Gazete": 1,
   "MEB Duyuru": 0
  },
  "seeded": [
@@ -749,7 +750,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-14",
-  "yeni": 8,
+  "yeni": 9,
   "video": 0,
   "ozet": 0,
   "hata": 0,
