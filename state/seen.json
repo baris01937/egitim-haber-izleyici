@@ -747,7 +747,20 @@
   "meb.gov.tr/haber/42854",
   "https://www.yok.gov.tr/tr/announcements/10122026-11122026-tarihlerinde-yapilan-sozlesmeli-bilisim-personeli-pozisyonu-sozlu-sinav-sonuclari-4wKU7",
   "odsgm.meb.gov.tr/icerik/1798",
-  "odsgm.meb.gov.tr/icerik/1797"
+  "odsgm.meb.gov.tr/icerik/1797",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-11.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-12.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-2.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-3.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-4.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-5.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-6.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-7.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-8.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-13.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-9.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-10.htm"
  ],
  "fails": {
   "MEB": 0,
@@ -767,12 +780,12 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-15",
-  "yeni": 18,
+  "tarih": "2026-12-16",
+  "yeni": 13,
   "video": 0,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 3
+  "kaynak_hata": 0
  },
  "son_rapor": "2026-12-15",
  "video_kuyruk": []
