@@ -745,7 +745,8 @@
   "meb.gov.tr/haber/42851",
   "meb.gov.tr/haber/42853",
   "meb.gov.tr/haber/42854",
-  "https://www.yok.gov.tr/tr/announcements/10122026-11122026-tarihlerinde-yapilan-sozlesmeli-bilisim-personeli-pozisyonu-sozlu-sinav-sonuclari-4wKU7"
+  "https://www.yok.gov.tr/tr/announcements/10122026-11122026-tarihlerinde-yapilan-sozlesmeli-bilisim-personeli-pozisyonu-sozlu-sinav-sonuclari-4wKU7",
+  "odsgm.meb.gov.tr/icerik/1798"
  ],
  "fails": {
   "MEB": 0,
@@ -766,7 +767,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-15",
-  "yeni": 16,
+  "yeni": 17,
   "video": 0,
   "ozet": 0,
   "hata": 0,
