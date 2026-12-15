@@ -739,7 +739,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-7.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-8.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-9.htm",
-  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-10.pdf"
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-10.pdf",
+  "odsgm.meb.gov.tr/icerik/1796"
  ],
  "fails": {
   "MEB": 0,
@@ -760,7 +761,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-15",
-  "yeni": 10,
+  "yeni": 11,
   "video": 0,
   "ozet": 0,
   "hata": 0,
