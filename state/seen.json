@@ -748,12 +748,12 @@
   "https://www.yok.gov.tr/tr/announcements/10122026-11122026-tarihlerinde-yapilan-sozlesmeli-bilisim-personeli-pozisyonu-sozlu-sinav-sonuclari-4wKU7"
  ],
  "fails": {
-  "MEB": 0,
+  "MEB": 1,
   "ÖDSGM": 0,
-  "ÖSYM": 0,
-  "YÖK": 0,
+  "ÖSYM": 1,
+  "YÖK": 1,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 0
+  "MEB Duyuru": 1
  },
  "seeded": [
   "MEB",
