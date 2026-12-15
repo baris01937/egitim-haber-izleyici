@@ -741,7 +741,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-9.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-10.pdf",
   "odsgm.meb.gov.tr/icerik/1796",
-  "meb.gov.tr/haber/42848"
+  "meb.gov.tr/haber/42848",
+  "meb.gov.tr/haber/42851"
  ],
  "fails": {
   "MEB": 0,
@@ -762,7 +763,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-15",
-  "yeni": 12,
+  "yeni": 13,
   "video": 0,
   "ozet": 0,
   "hata": 0,
