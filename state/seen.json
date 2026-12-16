@@ -763,12 +763,12 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-10.htm"
  ],
  "fails": {
-  "MEB": 1,
+  "MEB": 2,
   "ÖDSGM": 0,
-  "ÖSYM": 1,
-  "YÖK": 1,
+  "ÖSYM": 0,
+  "YÖK": 0,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 1
+  "MEB Duyuru": 2
  },
  "seeded": [
   "MEB",
@@ -785,7 +785,7 @@
   "video": 0,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 0
+  "kaynak_hata": 2
  },
  "son_rapor": "2026-12-15",
  "video_kuyruk": []
