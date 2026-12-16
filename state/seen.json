@@ -765,7 +765,21 @@
   "personel.meb.gov.tr/icerik/1799",
   "meb.gov.tr/duyuru/42869",
   "https://www.yok.gov.tr/tr/announcements/spor-dostu-kampus-programi-basvuru-ve-uygulama-rehberi-ile-basvuru-takvimi-duyurusu-OM092",
-  "meb.gov.tr/haber/42871"
+  "meb.gov.tr/haber/42871",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-1.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-2.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-3.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-4.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-5.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-6.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-7.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-8.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-9.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-10.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-11.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-12.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-13.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-14.pdf"
  ],
  "fails": {
   "MEB": 0,
@@ -785,12 +799,12 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-16",
-  "yeni": 18,
+  "tarih": "2026-12-17",
+  "yeni": 14,
   "video": 0,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 2
+  "kaynak_hata": 0
  },
  "son_rapor": "2026-12-16",
  "video_kuyruk": []
