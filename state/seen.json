@@ -764,7 +764,8 @@
   "meb.gov.tr/duyuru/42863",
   "personel.meb.gov.tr/icerik/1799",
   "meb.gov.tr/duyuru/42869",
-  "https://www.yok.gov.tr/tr/announcements/spor-dostu-kampus-programi-basvuru-ve-uygulama-rehberi-ile-basvuru-takvimi-duyurusu-OM092"
+  "https://www.yok.gov.tr/tr/announcements/spor-dostu-kampus-programi-basvuru-ve-uygulama-rehberi-ile-basvuru-takvimi-duyurusu-OM092",
+  "meb.gov.tr/haber/42871"
  ],
  "fails": {
   "MEB": 0,
@@ -785,7 +786,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-16",
-  "yeni": 17,
+  "yeni": 18,
   "video": 0,
   "ozet": 0,
   "hata": 0,
