@@ -779,7 +779,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-11.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-12.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-13.pdf",
-  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-14.pdf"
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-14.pdf",
+  "https://www.osym.gov.tr/2026-ales3-sinav-sonuclari-aciklandi"
  ],
  "fails": {
   "MEB": 0,
@@ -800,7 +801,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-17",
-  "yeni": 14,
+  "yeni": 15,
   "video": 0,
   "ozet": 0,
   "hata": 0,
