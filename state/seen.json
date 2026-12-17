@@ -788,7 +788,8 @@
   "meb.gov.tr/haber/42878",
   "meb.gov.tr/haber/42880",
   "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
-  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
+  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar",
+  "https://www.osym.gov.tr/e-yds-202612-ingilizce-sinavi-icin-sinav-gunu-acik-tutulacak-ililce-nufus-mudurlukleri"
  ],
  "fails": {
   "MEB": 0,
@@ -809,7 +810,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-17",
-  "yeni": 23,
+  "yeni": 24,
   "video": 0,
   "ozet": 1,
   "hata": 0,
