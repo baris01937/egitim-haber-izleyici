@@ -782,7 +782,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-14.pdf",
   "https://www.osym.gov.tr/2026-ales3-sinav-sonuclari-aciklandi",
   "meb.gov.tr/haber/42875",
-  "https://www.osym.gov.tr/2026-ales3-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi"
+  "https://www.osym.gov.tr/2026-ales3-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi",
+  "meb.gov.tr/haber/42876"
  ],
  "fails": {
   "MEB": 0,
@@ -803,9 +804,9 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-17",
-  "yeni": 17,
+  "yeni": 18,
   "video": 0,
-  "ozet": 0,
+  "ozet": 1,
   "hata": 0,
   "kaynak_hata": 1
  },
