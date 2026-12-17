@@ -786,7 +786,9 @@
   "meb.gov.tr/haber/42876",
   "https://www.osym.gov.tr/e-yds-202612-ingilizce-sinava-giris-belgeleri-erisime-acildi",
   "meb.gov.tr/haber/42878",
-  "meb.gov.tr/haber/42880"
+  "meb.gov.tr/haber/42880",
+  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
+  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar"
  ],
  "fails": {
   "MEB": 0,
@@ -807,7 +809,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-17",
-  "yeni": 21,
+  "yeni": 23,
   "video": 0,
   "ozet": 1,
   "hata": 0,
