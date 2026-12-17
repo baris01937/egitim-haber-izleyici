@@ -786,9 +786,9 @@
  "fails": {
   "MEB": 0,
   "ÖDSGM": 0,
-  "ÖSYM": 8,
+  "ÖSYM": 9,
   "YÖK": 0,
-  "Resmî Gazete": 0,
+  "Resmî Gazete": 1,
   "MEB Duyuru": 0
  },
  "seeded": [
