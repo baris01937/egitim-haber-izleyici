@@ -792,7 +792,20 @@
   "https://www.osym.gov.tr/e-yds-202612-ingilizce-sinavi-icin-sinav-gunu-acik-tutulacak-ililce-nufus-mudurlukleri",
   "https://www.yok.gov.tr/tr/news/suriyenin-yeniden-insasina-turkiyeden-akademik-destek-2sJhU",
   "meb.gov.tr/duyuru/42885",
-  "odsgm.meb.gov.tr/icerik/1799"
+  "odsgm.meb.gov.tr/icerik/1799",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-1.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-2.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-3.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-4.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-5.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-6.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-7.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-8.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-9.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-10.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-11.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-12.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-13.pdf"
  ],
  "fails": {
   "MEB": 0,
@@ -812,12 +825,12 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-17",
-  "yeni": 27,
+  "tarih": "2026-12-18",
+  "yeni": 13,
   "video": 0,
-  "ozet": 1,
+  "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 1
+  "kaynak_hata": 0
  },
  "son_rapor": "2026-12-17",
  "video_kuyruk": []
