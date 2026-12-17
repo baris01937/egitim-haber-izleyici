@@ -791,7 +791,8 @@
   "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar",
   "https://www.osym.gov.tr/e-yds-202612-ingilizce-sinavi-icin-sinav-gunu-acik-tutulacak-ililce-nufus-mudurlukleri",
   "https://www.yok.gov.tr/tr/news/suriyenin-yeniden-insasina-turkiyeden-akademik-destek-2sJhU",
-  "meb.gov.tr/duyuru/42885"
+  "meb.gov.tr/duyuru/42885",
+  "odsgm.meb.gov.tr/icerik/1799"
  ],
  "fails": {
   "MEB": 0,
@@ -812,7 +813,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-17",
-  "yeni": 26,
+  "yeni": 27,
   "video": 0,
   "ozet": 1,
   "hata": 0,
