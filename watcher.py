@@ -324,6 +324,12 @@ def run() -> None:
             items = fn()
             if not items:
                 raise RuntimeError("hiç haber bulunamadı (sayfa yapısı değişmiş olabilir)")
+            onceki = state["fails"].get(name, 0)
+            if onceki >= FAIL_ALERT_AFTER:  # uyarı gönderilmişti: düzeldiğini de haber ver
+                sure = onceki * 10
+                sure_txt = (f"{sure // 60} saat" + (f" {sure % 60} dk" if sure % 60 else "")) if sure >= 60 else f"{sure} dk"
+                tg_send(f"✅ <b>{esc(name)}</b> kaynağı yeniden okunuyor "
+                        f"(yaklaşık {sure_txt} süren kesinti sona erdi).")
             state["fails"][name] = 0
             seeding = name not in state["seeded"]  # bu kaynak ilk kez okunuyorsa eski haberleri bildirme
         except Exception as e:
