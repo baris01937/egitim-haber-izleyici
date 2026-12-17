@@ -785,7 +785,8 @@
   "https://www.osym.gov.tr/2026-ales3-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi",
   "meb.gov.tr/haber/42876",
   "https://www.osym.gov.tr/e-yds-202612-ingilizce-sinava-giris-belgeleri-erisime-acildi",
-  "meb.gov.tr/haber/42878"
+  "meb.gov.tr/haber/42878",
+  "meb.gov.tr/haber/42880"
  ],
  "fails": {
   "MEB": 0,
@@ -806,7 +807,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-17",
-  "yeni": 20,
+  "yeni": 21,
   "video": 0,
   "ozet": 1,
   "hata": 0,
