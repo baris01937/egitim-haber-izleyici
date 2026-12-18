@@ -807,7 +807,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-12.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-13.pdf",
   "meb.gov.tr/haber/42889",
-  "https://www.yok.gov.tr/tr/news/ogrenci-affiyla-443-bin-869-ogrenci-yeniden-universiteli-oldu-i1Rs5"
+  "https://www.yok.gov.tr/tr/news/ogrenci-affiyla-443-bin-869-ogrenci-yeniden-universiteli-oldu-i1Rs5",
+  "meb.gov.tr/haber/42891"
  ],
  "fails": {
   "MEB": 0,
@@ -828,7 +829,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-18",
-  "yeni": 15,
+  "yeni": 16,
   "video": 0,
   "ozet": 0,
   "hata": 0,
