@@ -816,7 +816,8 @@
   "https://www.yok.gov.tr/tr/news/turkiye-gelecegin-teknolojilerini-gelistirecek-bilim-insanlarini-yetistiriyor-gHhGg",
   "meb.gov.tr/haber/42901",
   "meb.gov.tr/duyuru/42903",
-  "meb.gov.tr/duyuru/42902"
+  "meb.gov.tr/duyuru/42902",
+  "meb.gov.tr/haber/42904"
  ],
  "fails": {
   "MEB": 0,
@@ -837,7 +838,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-18",
-  "yeni": 24,
+  "yeni": 25,
   "video": 0,
   "ozet": 0,
   "hata": 0,
