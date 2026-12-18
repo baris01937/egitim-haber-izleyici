@@ -810,7 +810,8 @@
   "https://www.yok.gov.tr/tr/news/ogrenci-affiyla-443-bin-869-ogrenci-yeniden-universiteli-oldu-i1Rs5",
   "meb.gov.tr/haber/42891",
   "odsgm.meb.gov.tr/icerik/1800",
-  "meb.gov.tr/duyuru/42893"
+  "meb.gov.tr/duyuru/42893",
+  "https://www.osym.gov.tr/2026-yok-ykds-sinav-sonuclari-aciklandi"
  ],
  "fails": {
   "MEB": 0,
@@ -831,7 +832,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-18",
-  "yeni": 18,
+  "yeni": 19,
   "video": 0,
   "ozet": 0,
   "hata": 0,
