@@ -818,7 +818,14 @@
   "meb.gov.tr/duyuru/42903",
   "meb.gov.tr/duyuru/42902",
   "meb.gov.tr/haber/42904",
-  "odsgm.meb.gov.tr/icerik/1801"
+  "odsgm.meb.gov.tr/icerik/1801",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-1.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-2.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-3.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-4.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-5.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-6.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-7.pdf"
  ],
  "fails": {
   "MEB": 0,
@@ -838,8 +845,8 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-18",
-  "yeni": 26,
+  "tarih": "2026-12-19",
+  "yeni": 7,
   "video": 0,
   "ozet": 0,
   "hata": 0,
