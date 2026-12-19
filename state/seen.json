@@ -827,7 +827,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-6.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-7.pdf",
   "https://www.yok.gov.tr/tr/news/turkiye-savasin-yaralarini-bilim-ve-egitimle-sariyor-iwTG2",
-  "odsgm.meb.gov.tr/icerik/1802"
+  "odsgm.meb.gov.tr/icerik/1802",
+  "https://www.osym.gov.tr/e-yds-202612-ingilizce-sinav-sonuclari-aciklandi"
  ],
  "fails": {
   "MEB": 0,
@@ -848,7 +849,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-19",
-  "yeni": 9,
+  "yeni": 10,
   "video": 0,
   "ozet": 0,
   "hata": 0,
