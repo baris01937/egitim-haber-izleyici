@@ -833,12 +833,12 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261220-2.htm"
  ],
  "fails": {
-  "MEB": 1,
+  "MEB": 0,
   "ÖDSGM": 0,
-  "ÖSYM": 1,
-  "YÖK": 1,
+  "ÖSYM": 0,
+  "YÖK": 0,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 1
+  "MEB Duyuru": 0
  },
  "seeded": [
   "MEB",
