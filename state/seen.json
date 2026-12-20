@@ -832,7 +832,9 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261220-1.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261220-2.htm",
   "meb.gov.tr/haber/42912",
-  "https://www.yok.gov.tr/tr/news/afla-donenler-hayallerine-kaldiklari-yerden-devam-ediyorlar-dOOoi"
+  "https://www.yok.gov.tr/tr/news/afla-donenler-hayallerine-kaldiklari-yerden-devam-ediyorlar-dOOoi",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261221-1.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261221-2.htm"
  ],
  "fails": {
   "MEB": 0,
@@ -852,12 +854,12 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-20",
-  "yeni": 4,
+  "tarih": "2026-12-21",
+  "yeni": 2,
   "video": 0,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 6
+  "kaynak_hata": 0
  },
  "son_rapor": "2026-12-20",
  "video_kuyruk": []
