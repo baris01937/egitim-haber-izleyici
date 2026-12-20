@@ -835,12 +835,12 @@
   "https://www.yok.gov.tr/tr/news/afla-donenler-hayallerine-kaldiklari-yerden-devam-ediyorlar-dOOoi"
  ],
  "fails": {
-  "MEB": 1,
+  "MEB": 2,
   "ÖDSGM": 0,
-  "ÖSYM": 1,
-  "YÖK": 1,
-  "Resmî Gazete": 1,
-  "MEB Duyuru": 1
+  "ÖSYM": 0,
+  "YÖK": 2,
+  "Resmî Gazete": 2,
+  "MEB Duyuru": 2
  },
  "seeded": [
   "MEB",
@@ -857,7 +857,7 @@
   "video": 0,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 2
+  "kaynak_hata": 6
  },
  "son_rapor": "2026-12-19",
  "video_kuyruk": []
