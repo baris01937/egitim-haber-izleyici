@@ -831,7 +831,8 @@
   "https://www.osym.gov.tr/e-yds-202612-ingilizce-sinav-sonuclari-aciklandi",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261220-1.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261220-2.htm",
-  "meb.gov.tr/haber/42912"
+  "meb.gov.tr/haber/42912",
+  "https://www.yok.gov.tr/tr/news/afla-donenler-hayallerine-kaldiklari-yerden-devam-ediyorlar-dOOoi"
  ],
  "fails": {
   "MEB": 0,
@@ -852,7 +853,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-20",
-  "yeni": 3,
+  "yeni": 4,
   "video": 0,
   "ozet": 0,
   "hata": 0,
