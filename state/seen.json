@@ -838,7 +838,8 @@
   "https://www.osym.gov.tr/2026-sayistay-baskanligi-sayistay-denetci-yardimcisi-adayligi-yazili-sinavi-sinava-giris-belgeleri-erisime-acildi",
   "meb.gov.tr/haber/42915",
   "meb.gov.tr/haber/42916",
-  "abdigm.meb.gov.tr/icerik/2927"
+  "abdigm.meb.gov.tr/icerik/2927",
+  "meb.gov.tr/duyuru/42919"
  ],
  "fails": {
   "MEB": 0,
@@ -859,7 +860,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-21",
-  "yeni": 6,
+  "yeni": 7,
   "video": 0,
   "ozet": 1,
   "hata": 0,
