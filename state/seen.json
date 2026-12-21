@@ -836,7 +836,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261221-1.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261221-2.htm",
   "https://www.osym.gov.tr/2026-sayistay-baskanligi-sayistay-denetci-yardimcisi-adayligi-yazili-sinavi-sinava-giris-belgeleri-erisime-acildi",
-  "meb.gov.tr/haber/42915"
+  "meb.gov.tr/haber/42915",
+  "meb.gov.tr/haber/42916"
  ],
  "fails": {
   "MEB": 0,
@@ -857,9 +858,9 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-21",
-  "yeni": 4,
+  "yeni": 5,
   "video": 0,
-  "ozet": 0,
+  "ozet": 1,
   "hata": 0,
   "kaynak_hata": 8
  },
