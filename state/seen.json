@@ -852,7 +852,20 @@
   "meb.gov.tr/haber/42933",
   "odsgm.meb.gov.tr/icerik/1803",
   "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-baskani-ozvar-akreditasyon-belge-takdim-toreninde-konustu-4h4WW",
-  "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-engelli-adaylarin-sinav-haklarina-iliskin-saglik-sartlarini-guncelledi-y0knW"
+  "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-engelli-adaylarin-sinav-haklarina-iliskin-saglik-sartlarini-guncelledi-y0knW",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-13.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-1.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-2.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-3.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-4.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-5.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-6.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-7.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-8.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-9.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-10.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-11.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-12.pdf"
  ],
  "fails": {
   "MEB": 0,
@@ -872,12 +885,12 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-22",
-  "yeni": 12,
-  "video": 4,
-  "ozet": 0,
+  "tarih": "2026-12-23",
+  "yeni": 13,
+  "video": 0,
+  "ozet": 1,
   "hata": 0,
-  "kaynak_hata": 6
+  "kaynak_hata": 0
  },
  "son_rapor": "2026-12-22",
  "video_kuyruk": []
