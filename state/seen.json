@@ -851,7 +851,8 @@
   "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-baskani-ozvar-2026-turkiye-universite-deneyim-arastirmasinin-sonuclarini-acikladi-Atw7M",
   "meb.gov.tr/haber/42933",
   "odsgm.meb.gov.tr/icerik/1803",
-  "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-baskani-ozvar-akreditasyon-belge-takdim-toreninde-konustu-4h4WW"
+  "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-baskani-ozvar-akreditasyon-belge-takdim-toreninde-konustu-4h4WW",
+  "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-engelli-adaylarin-sinav-haklarina-iliskin-saglik-sartlarini-guncelledi-y0knW"
  ],
  "fails": {
   "MEB": 0,
@@ -872,12 +873,63 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-22",
-  "yeni": 11,
+  "yeni": 12,
   "video": 3,
   "ozet": 0,
   "hata": 0,
   "kaynak_hata": 6
  },
  "son_rapor": "2026-12-21",
- "video_kuyruk": []
+ "video_kuyruk": [
+  {
+   "haber": {
+    "kaynak": "YÖK",
+    "title": "Yükseköğretim Kurulu, engelli adayların sınav haklarına ilişkin sağlık şartlarını güncelledi",
+    "url": "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-engelli-adaylarin-sinav-haklarina-iliskin-saglik-sartlarini-guncelledi-y0knW",
+    "score": 0,
+    "hits": [],
+    "on_puan": 7
+   },
+   "analiz": {
+    "puan": 7,
+    "neden": "Haber engelli adayların YKS ve özel yetenek sınavlarındaki haklarını ve sağlık şartlarını güncellediği için lise son sınıf öğrencileri ve velileri açısından faydalı bir bilgilendirmedir.",
+    "ozet": "Yükseköğretim Kurulu, engelli adayların yükseköğretim sınavlarında yararlanacağı haklar ve sağlık şartlarını yeniden düzenledi. Resmi Gazete'de yayımlanan yönetmelikle işitme, görme ve bedensel engelli adayların ek süre ile özel yetenek sınavı şartları güncellendi. Ayrıca okuyucu, işaretleyici ve ayrı salon uygulamalarının kapsamı da yeniden düzenlendi.",
+    "baslik": "Engelli Adayların Sınav Hakları Güncellendi",
+    "kanca": "Değerli veliler, engelli adayların sınav haklarına ilişkin sağlık şartları güncellendi.",
+    "maddeler": [
+     {
+      "ekran": "İşitme Engelli Adaylar",
+      "metin": "İşitme engelli adaylar için yüzde 40 ve üzeri süreğen işitme engeli şartı getirildi ve eski oran ayrımları kaldırıldı."
+     },
+     {
+      "ekran": "Ek Süre ve Yardımlar",
+      "metin": "Okuyucu ve işaretleyici yardımı ile ek süreden yararlanma şartları ve engel gruplarının kapsamı güncellendi."
+     },
+     {
+      "ekran": "Ayrı Salon Uygulaması",
+      "metin": "Ayrı salonda sınava alınabilecek adayların sağlık durumları, tanı kodları ve özel durumları yeniden düzenlendi."
+     }
+    ],
+    "kapanis": "Detaylı bilgi için Resmi Gazete duyurularını ve YÖK sayfasını inceleyebilirsiniz.",
+    "ig_aciklama": "Yükseköğretim Kurulu, engelli adayların sınav haklarına ve sağlık şartlarına ilişkin yönetmelik değişikliğini yayımladı. Sınavlarda sunulan ek süre, okuyucu yardımı ve özel yetenek sınavı şartları güncellendi. İlgili adayların ve velilerin yeni düzenlemeleri incelemesinde fayda var.",
+    "hashtagler": [
+     "YÖK",
+     "YKS",
+     "EngelliAdaylar",
+     "SınavHakları",
+     "Veli",
+     "EğitimHaberleri"
+    ]
+   },
+   "kontrol": {
+    "dogru": true,
+    "sorunlar": []
+   },
+   "head": "📢 <b>YÖK</b> · önem 7/10\n<b>Yükseköğretim Kurulu, engelli adayların sınav haklarına ilişkin sağlık şartlarını güncelledi</b>\n\n📝 Yükseköğretim Kurulu, engelli adayların yükseköğretim sınavlarında yararlanacağı haklar ve sağlık şartlarını yeniden düzenledi. Resmi Gazete'de yayımlanan yönetmelikle işitme, görme ve bedensel engelli adayların ek süre ile özel yetenek sınavı şartları güncellendi. Ayrıca okuyucu, işaretleyici ve ayrı salon uygulamalarının kapsamı da yeniden düzenlendi.\n\n🔗 https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-engelli-adaylarin-sinav-haklarina-iliskin-saglik-sartlarini-guncelledi-y0knW",
+   "uyari": "",
+   "tarih": "22.12.2026",
+   "deneme": 0,
+   "bekleme": 1
+  }
+ ]
 }
