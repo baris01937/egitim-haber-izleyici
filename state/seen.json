@@ -846,15 +846,16 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261222-3.htm",
   "meb.gov.tr/haber/42927",
   "meb.gov.tr/duyuru/42928",
-  "meb.gov.tr/haber/42929"
+  "meb.gov.tr/haber/42929",
+  "meb.gov.tr/haber/42932"
  ],
  "fails": {
-  "MEB": 1,
+  "MEB": 0,
   "ÖDSGM": 0,
   "ÖSYM": 0,
-  "YÖK": 1,
+  "YÖK": 2,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 1
+  "MEB Duyuru": 0
  },
  "seeded": [
   "MEB",
@@ -867,11 +868,11 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-22",
-  "yeni": 6,
+  "yeni": 7,
   "video": 1,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 5
+  "kaynak_hata": 6
  },
  "son_rapor": "2026-12-21",
  "video_kuyruk": []
