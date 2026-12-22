@@ -843,7 +843,8 @@
   "meb.gov.tr/haber/42924",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261222-1.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261222-2.htm",
-  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261222-3.htm"
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261222-3.htm",
+  "meb.gov.tr/haber/42927"
  ],
  "fails": {
   "MEB": 0,
@@ -864,8 +865,8 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-22",
-  "yeni": 3,
-  "video": 0,
+  "yeni": 4,
+  "video": 1,
   "ozet": 0,
   "hata": 0,
   "kaynak_hata": 5
