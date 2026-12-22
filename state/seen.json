@@ -846,12 +846,12 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261222-3.htm"
  ],
  "fails": {
-  "MEB": 3,
+  "MEB": 4,
   "ÖDSGM": 0,
-  "ÖSYM": 1,
-  "YÖK": 3,
+  "ÖSYM": 2,
+  "YÖK": 4,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 3
+  "MEB Duyuru": 4
  },
  "seeded": [
   "MEB",
@@ -868,7 +868,7 @@
   "video": 0,
   "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 3
+  "kaynak_hata": 4
  },
  "son_rapor": "2026-12-21",
  "video_kuyruk": []
