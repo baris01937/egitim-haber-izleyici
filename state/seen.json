@@ -847,12 +847,13 @@
   "meb.gov.tr/haber/42927",
   "meb.gov.tr/duyuru/42928",
   "meb.gov.tr/haber/42929",
-  "meb.gov.tr/haber/42932"
+  "meb.gov.tr/haber/42932",
+  "https://www.yok.gov.tr/tr/news/yuksekogretim-kurulu-baskani-ozvar-2026-turkiye-universite-deneyim-arastirmasinin-sonuclarini-acikladi-Atw7M"
  ],
  "fails": {
   "MEB": 0,
   "ÖDSGM": 0,
-  "ÖSYM": 1,
+  "ÖSYM": 0,
   "YÖK": 0,
   "Resmî Gazete": 0,
   "MEB Duyuru": 0
@@ -868,7 +869,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-22",
-  "yeni": 7,
+  "yeni": 8,
   "video": 1,
   "ozet": 0,
   "hata": 0,
