@@ -846,12 +846,12 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261222-3.htm"
  ],
  "fails": {
-  "MEB": 2,
+  "MEB": 3,
   "ÖDSGM": 0,
-  "ÖSYM": 0,
-  "YÖK": 2,
-  "Resmî Gazete": 1,
-  "MEB Duyuru": 2
+  "ÖSYM": 1,
+  "YÖK": 3,
+  "Resmî Gazete": 0,
+  "MEB Duyuru": 3
  },
  "seeded": [
   "MEB",
