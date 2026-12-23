@@ -872,12 +872,12 @@
   "meb.gov.tr/haber/42942"
  ],
  "fails": {
-  "MEB": 0,
-  "ÖDSGM": 0,
+  "MEB": 1,
+  "ÖDSGM": 1,
   "ÖSYM": 0,
-  "YÖK": 0,
+  "YÖK": 1,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 0
+  "MEB Duyuru": 1
  },
  "seeded": [
   "MEB",
