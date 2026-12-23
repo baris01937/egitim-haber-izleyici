@@ -869,7 +869,8 @@
   "meb.gov.tr/haber/42938",
   "meb.gov.tr/haber/42939",
   "meb.gov.tr/haber/42940",
-  "meb.gov.tr/haber/42942"
+  "meb.gov.tr/haber/42942",
+  "meb.gov.tr/duyuru/42945"
  ],
  "fails": {
   "MEB": 0,
@@ -890,7 +891,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-23",
-  "yeni": 17,
+  "yeni": 18,
   "video": 1,
   "ozet": 2,
   "hata": 0,
