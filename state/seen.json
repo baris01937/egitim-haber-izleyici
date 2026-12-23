@@ -874,12 +874,12 @@
   "odsgm.meb.gov.tr/icerik/1804"
  ],
  "fails": {
-  "MEB": 0,
+  "MEB": 1,
   "ÖDSGM": 0,
-  "ÖSYM": 0,
-  "YÖK": 0,
+  "ÖSYM": 1,
+  "YÖK": 1,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 0
+  "MEB Duyuru": 1
  },
  "seeded": [
   "MEB",
@@ -898,6 +898,6 @@
   "hata": 0,
   "kaynak_hata": 0
  },
- "son_rapor": "2026-12-22",
+ "son_rapor": "2026-12-23",
  "video_kuyruk": []
 }
