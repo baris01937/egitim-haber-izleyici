@@ -870,7 +870,8 @@
   "meb.gov.tr/haber/42939",
   "meb.gov.tr/haber/42940",
   "meb.gov.tr/haber/42942",
-  "meb.gov.tr/duyuru/42945"
+  "meb.gov.tr/duyuru/42945",
+  "odsgm.meb.gov.tr/icerik/1804"
  ],
  "fails": {
   "MEB": 0,
@@ -891,9 +892,9 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-23",
-  "yeni": 18,
+  "yeni": 19,
   "video": 1,
-  "ozet": 2,
+  "ozet": 3,
   "hata": 0,
   "kaynak_hata": 0
  },
