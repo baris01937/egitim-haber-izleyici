@@ -898,15 +898,17 @@
   "meb.gov.tr/haber/42955",
   "https://www.yok.gov.tr/tr/announcements/2027-yili-seviye-tespit-sinavi-takvimi-belirlenmistir-5Ydtu",
   "https://www.osym.gov.tr/2026-dus-2-donem-yerlestirme-sonuclari-aciklandi",
-  "https://www.osym.gov.tr/2026-dus-2donem-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler"
+  "https://www.osym.gov.tr/2026-dus-2donem-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
+  "https://www.osym.gov.tr/2026-eus-yerlestirme-sonuclari-aciklandi",
+  "https://www.osym.gov.tr/2026-eus-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler"
  ],
  "fails": {
-  "MEB": 0,
-  "ÖDSGM": 0,
+  "MEB": 1,
+  "ÖDSGM": 1,
   "ÖSYM": 0,
-  "YÖK": 0,
+  "YÖK": 1,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 0
+  "MEB Duyuru": 1
  },
  "seeded": [
   "MEB",
@@ -919,7 +921,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-24",
-  "yeni": 27,
+  "yeni": 29,
   "video": 1,
   "ozet": 0,
   "hata": 1,
