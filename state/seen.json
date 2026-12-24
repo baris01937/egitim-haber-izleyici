@@ -893,12 +893,12 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-9.pdf"
  ],
  "fails": {
-  "MEB": 0,
+  "MEB": 1,
   "ÖDSGM": 0,
-  "ÖSYM": 0,
-  "YÖK": 0,
+  "ÖSYM": 1,
+  "YÖK": 1,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 0
+  "MEB Duyuru": 1
  },
  "seeded": [
   "MEB",
