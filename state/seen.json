@@ -896,7 +896,9 @@
   "meb.gov.tr/haber/42954",
   "https://www.osym.gov.tr/2026-sayistay-yazili-icin-sinav-gunu-acik-tutulacak-ililce-nufus-mudurlukleri",
   "meb.gov.tr/haber/42955",
-  "https://www.yok.gov.tr/tr/announcements/2027-yili-seviye-tespit-sinavi-takvimi-belirlenmistir-5Ydtu"
+  "https://www.yok.gov.tr/tr/announcements/2027-yili-seviye-tespit-sinavi-takvimi-belirlenmistir-5Ydtu",
+  "https://www.osym.gov.tr/2026-dus-2-donem-yerlestirme-sonuclari-aciklandi",
+  "https://www.osym.gov.tr/2026-dus-2donem-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler"
  ],
  "fails": {
   "MEB": 0,
@@ -917,7 +919,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-24",
-  "yeni": 25,
+  "yeni": 27,
   "video": 1,
   "ozet": 0,
   "hata": 1,
