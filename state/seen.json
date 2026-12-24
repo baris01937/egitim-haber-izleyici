@@ -900,7 +900,8 @@
   "https://www.osym.gov.tr/2026-dus-2-donem-yerlestirme-sonuclari-aciklandi",
   "https://www.osym.gov.tr/2026-dus-2donem-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
   "https://www.osym.gov.tr/2026-eus-yerlestirme-sonuclari-aciklandi",
-  "https://www.osym.gov.tr/2026-eus-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler"
+  "https://www.osym.gov.tr/2026-eus-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
+  "https://www.yok.gov.tr/tr/news/turk-yuksekogretiminde-nitelik-odakli-buyume-LivMC"
  ],
  "fails": {
   "MEB": 0,
@@ -921,7 +922,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-24",
-  "yeni": 29,
+  "yeni": 30,
   "video": 1,
   "ozet": 0,
   "hata": 1,
