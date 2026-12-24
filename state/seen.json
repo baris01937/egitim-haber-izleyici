@@ -903,12 +903,12 @@
   "https://www.osym.gov.tr/2026-eus-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler"
  ],
  "fails": {
-  "MEB": 1,
-  "ÖDSGM": 1,
+  "MEB": 0,
+  "ÖDSGM": 0,
   "ÖSYM": 0,
-  "YÖK": 1,
+  "YÖK": 2,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 1
+  "MEB Duyuru": 0
  },
  "seeded": [
   "MEB",
@@ -925,7 +925,7 @@
   "video": 1,
   "ozet": 0,
   "hata": 1,
-  "kaynak_hata": 1
+  "kaynak_hata": 2
  },
  "son_rapor": "2026-12-23",
  "video_kuyruk": []
