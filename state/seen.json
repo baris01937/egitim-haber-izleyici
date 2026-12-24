@@ -894,13 +894,15 @@
   "meb.gov.tr/haber/42950",
   "odsgm.meb.gov.tr/icerik/1805",
   "meb.gov.tr/haber/42954",
-  "https://www.osym.gov.tr/2026-sayistay-yazili-icin-sinav-gunu-acik-tutulacak-ililce-nufus-mudurlukleri"
+  "https://www.osym.gov.tr/2026-sayistay-yazili-icin-sinav-gunu-acik-tutulacak-ililce-nufus-mudurlukleri",
+  "meb.gov.tr/haber/42955",
+  "https://www.yok.gov.tr/tr/announcements/2027-yili-seviye-tespit-sinavi-takvimi-belirlenmistir-5Ydtu"
  ],
  "fails": {
   "MEB": 0,
   "ÖDSGM": 0,
   "ÖSYM": 0,
-  "YÖK": 1,
+  "YÖK": 0,
   "Resmî Gazete": 0,
   "MEB Duyuru": 0
  },
@@ -915,7 +917,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-24",
-  "yeni": 23,
+  "yeni": 25,
   "video": 1,
   "ozet": 0,
   "hata": 1,
