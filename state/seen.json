@@ -902,7 +902,28 @@
   "https://www.osym.gov.tr/2026-eus-yerlestirme-sonuclari-aciklandi",
   "https://www.osym.gov.tr/2026-eus-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
   "https://www.yok.gov.tr/tr/news/turk-yuksekogretiminde-nitelik-odakli-buyume-LivMC",
-  "akademi.meb.gov.tr/icerik/308"
+  "akademi.meb.gov.tr/icerik/308",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-16.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-17.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-18.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-19.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-20.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-21.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-1.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-2.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-3.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-4.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-5.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-7.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-8.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-9.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-10.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-11.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-12.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-13.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-14.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-15.htm"
  ],
  "fails": {
   "MEB": 0,
@@ -922,12 +943,12 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-24",
-  "yeni": 31,
-  "video": 1,
+  "tarih": "2026-12-25",
+  "yeni": 21,
+  "video": 0,
   "ozet": 0,
-  "hata": 1,
-  "kaynak_hata": 3
+  "hata": 0,
+  "kaynak_hata": 0
  },
  "son_rapor": "2026-12-24",
  "video_kuyruk": []
