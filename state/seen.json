@@ -892,13 +892,15 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-8.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-9.pdf",
   "meb.gov.tr/haber/42950",
-  "odsgm.meb.gov.tr/icerik/1805"
+  "odsgm.meb.gov.tr/icerik/1805",
+  "meb.gov.tr/haber/42954",
+  "https://www.osym.gov.tr/2026-sayistay-yazili-icin-sinav-gunu-acik-tutulacak-ililce-nufus-mudurlukleri"
  ],
  "fails": {
   "MEB": 0,
   "ÖDSGM": 0,
   "ÖSYM": 0,
-  "YÖK": 0,
+  "YÖK": 1,
   "Resmî Gazete": 0,
   "MEB Duyuru": 0
  },
@@ -913,7 +915,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-24",
-  "yeni": 21,
+  "yeni": 23,
   "video": 1,
   "ozet": 0,
   "hata": 1,
