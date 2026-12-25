@@ -928,15 +928,18 @@
   "https://www.yok.gov.tr/tr/news/rakamlarla-turk-yuksekogretiminin-donusumu-zbQNW",
   "meb.gov.tr/haber/42963",
   "https://www.osym.gov.tr/2026-icra-sinavi-sinav-sonuclari-aciklandi",
-  "https://www.osym.gov.tr/2026-icra-sinavi-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi"
+  "https://www.osym.gov.tr/2026-icra-sinavi-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi",
+  "meb.gov.tr/haber/42967",
+  "meb.gov.tr/haber/42966",
+  "https://www.yok.gov.tr/tr/news/milli-sairin-mirasi-bilim-ve-sanat-odulleriyle-yasatiliyor-xDQcj"
  ],
  "fails": {
-  "MEB": 1,
+  "MEB": 0,
   "ÖDSGM": 0,
-  "ÖSYM": 1,
-  "YÖK": 1,
+  "ÖSYM": 0,
+  "YÖK": 0,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 1
+  "MEB Duyuru": 0
  },
  "seeded": [
   "MEB",
@@ -949,8 +952,8 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-25",
-  "yeni": 26,
-  "video": 0,
+  "yeni": 29,
+  "video": 1,
   "ozet": 1,
   "hata": 0,
   "kaynak_hata": 4
