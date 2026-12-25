@@ -939,7 +939,7 @@
   "ÖDSGM": 0,
   "ÖSYM": 0,
   "YÖK": 0,
-  "Resmî Gazete": 1,
+  "Resmî Gazete": 2,
   "MEB Duyuru": 0
  },
  "seeded": [
@@ -957,7 +957,7 @@
   "video": 2,
   "ozet": 1,
   "hata": 0,
-  "kaynak_hata": 4
+  "kaynak_hata": 5
  },
  "son_rapor": "2026-12-24",
  "video_kuyruk": []
