@@ -934,7 +934,18 @@
   "https://www.yok.gov.tr/tr/news/milli-sairin-mirasi-bilim-ve-sanat-odulleriyle-yasatiliyor-xDQcj",
   "odsgm.meb.gov.tr/icerik/1806",
   "meb.gov.tr/haber/42972",
-  "meb.gov.tr/haber/42973"
+  "meb.gov.tr/haber/42973",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-1.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-2.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-3.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-4.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-5.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-6.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-7.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-8.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-9.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-10.pdf",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-11.pdf"
  ],
  "fails": {
   "MEB": 0,
@@ -954,12 +965,12 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-25",
-  "yeni": 32,
-  "video": 2,
-  "ozet": 1,
+  "tarih": "2026-12-26",
+  "yeni": 11,
+  "video": 0,
+  "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 8
+  "kaynak_hata": 0
  },
  "son_rapor": "2026-12-25",
  "video_kuyruk": []
