@@ -927,7 +927,8 @@
   "meb.gov.tr/haber/42961",
   "https://www.yok.gov.tr/tr/news/rakamlarla-turk-yuksekogretiminin-donusumu-zbQNW",
   "meb.gov.tr/haber/42963",
-  "https://www.osym.gov.tr/2026-icra-sinavi-sinav-sonuclari-aciklandi"
+  "https://www.osym.gov.tr/2026-icra-sinavi-sinav-sonuclari-aciklandi",
+  "https://www.osym.gov.tr/2026-icra-sinavi-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi"
  ],
  "fails": {
   "MEB": 0,
@@ -948,7 +949,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-25",
-  "yeni": 25,
+  "yeni": 26,
   "video": 0,
   "ozet": 1,
   "hata": 0,
