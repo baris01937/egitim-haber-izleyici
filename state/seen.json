@@ -932,14 +932,15 @@
   "meb.gov.tr/haber/42967",
   "meb.gov.tr/haber/42966",
   "https://www.yok.gov.tr/tr/news/milli-sairin-mirasi-bilim-ve-sanat-odulleriyle-yasatiliyor-xDQcj",
-  "odsgm.meb.gov.tr/icerik/1806"
+  "odsgm.meb.gov.tr/icerik/1806",
+  "meb.gov.tr/haber/42972"
  ],
  "fails": {
   "MEB": 0,
   "ÖDSGM": 0,
   "ÖSYM": 0,
   "YÖK": 0,
-  "Resmî Gazete": 1,
+  "Resmî Gazete": 2,
   "MEB Duyuru": 0
  },
  "seeded": [
@@ -953,11 +954,11 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-25",
-  "yeni": 30,
+  "yeni": 31,
   "video": 2,
   "ozet": 1,
   "hata": 0,
-  "kaynak_hata": 6
+  "kaynak_hata": 7
  },
  "son_rapor": "2026-12-24",
  "video_kuyruk": []
