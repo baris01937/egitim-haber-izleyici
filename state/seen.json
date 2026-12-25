@@ -924,7 +924,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-13.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-14.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-15.htm",
-  "meb.gov.tr/haber/42961"
+  "meb.gov.tr/haber/42961",
+  "https://www.yok.gov.tr/tr/news/rakamlarla-turk-yuksekogretiminin-donusumu-zbQNW"
  ],
  "fails": {
   "MEB": 0,
@@ -945,7 +946,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-25",
-  "yeni": 22,
+  "yeni": 23,
   "video": 0,
   "ozet": 0,
   "hata": 0,
