@@ -946,7 +946,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-9.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-10.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-11.pdf",
-  "https://www.yok.gov.tr/tr/news/turkiyenin-dijital-ciftcileri-universitelerde-yetisiyor-nHOAq"
+  "https://www.yok.gov.tr/tr/news/turkiyenin-dijital-ciftcileri-universitelerde-yetisiyor-nHOAq",
+  "meb.gov.tr/haber/42975"
  ],
  "fails": {
   "MEB": 0,
@@ -967,7 +968,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-26",
-  "yeni": 12,
+  "yeni": 13,
   "video": 0,
   "ozet": 0,
   "hata": 0,
