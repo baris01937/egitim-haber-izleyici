@@ -954,7 +954,13 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
   "https://www.yok.gov.tr/tr/news/2026da-yuksekogretimde-iz-birakan-gelismeler-1-vpwaP",
   "meb.gov.tr/haber/42983",
-  "meb.gov.tr/haber/42984"
+  "meb.gov.tr/haber/42984",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-1.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-2.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-3.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-4.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-5.htm",
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-6.pdf"
  ],
  "fails": {
   "MEB": 0,
@@ -974,12 +980,12 @@
  ],
  "kuyruk": [],
  "istatistik": {
-  "tarih": "2026-12-27",
-  "yeni": 7,
+  "tarih": "2026-12-28",
+  "yeni": 6,
   "video": 0,
-  "ozet": 1,
+  "ozet": 0,
   "hata": 0,
-  "kaynak_hata": 1
+  "kaynak_hata": 0
  },
  "son_rapor": "2026-12-27",
  "video_kuyruk": []
