@@ -952,7 +952,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-2.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-3.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
-  "https://www.yok.gov.tr/tr/news/2026da-yuksekogretimde-iz-birakan-gelismeler-1-vpwaP"
+  "https://www.yok.gov.tr/tr/news/2026da-yuksekogretimde-iz-birakan-gelismeler-1-vpwaP",
+  "meb.gov.tr/haber/42983"
  ],
  "fails": {
   "MEB": 0,
@@ -973,9 +974,9 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-27",
-  "yeni": 5,
+  "yeni": 6,
   "video": 0,
-  "ozet": 0,
+  "ozet": 1,
   "hata": 0,
   "kaynak_hata": 1
  },
