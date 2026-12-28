@@ -965,7 +965,8 @@
   "https://www.osym.gov.tr/uluslararasi-yabanci-dil-sinavlari-es-degerlikleri-dokumaninin-guncellenmesi",
   "meb.gov.tr/duyuru/42988",
   "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-sonuclari-aciklandi",
-  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler"
+  "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
+  "https://www.yok.gov.tr/tr/announcements/oncelikli-alanlardaki-doktora-programlarina-ogrenci-secilmesi-ve-arastirma-gorevlisi-kadrolarina-yerlestirme-islemleri-sonuclanmistir-hnIIJ"
  ],
  "fails": {
   "MEB": 0,
@@ -986,7 +987,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-28",
-  "yeni": 11,
+  "yeni": 12,
   "video": 0,
   "ozet": 1,
   "hata": 0,
