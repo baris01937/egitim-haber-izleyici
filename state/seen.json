@@ -961,7 +961,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-4.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-5.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-6.pdf",
-  "meb.gov.tr/haber/42986"
+  "meb.gov.tr/haber/42986",
+  "https://www.osym.gov.tr/uluslararasi-yabanci-dil-sinavlari-es-degerlikleri-dokumaninin-guncellenmesi"
  ],
  "fails": {
   "MEB": 0,
@@ -982,7 +983,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-28",
-  "yeni": 7,
+  "yeni": 8,
   "video": 0,
   "ozet": 1,
   "hata": 0,
