@@ -982,7 +982,8 @@
   "meb.gov.tr/haber/42996",
   "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar",
   "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
-  "https://www.yok.gov.tr/tr/announcements/oncelikli-alanlardaki-doktora-programlarina-ogrenci-secilmesi-ve-arastirma-gorevlisi-kadrolarina-yerlestirme-islemleri-sonuclanmistir-gxRqO"
+  "https://www.yok.gov.tr/tr/announcements/oncelikli-alanlardaki-doktora-programlarina-ogrenci-secilmesi-ve-arastirma-gorevlisi-kadrolarina-yerlestirme-islemleri-sonuclanmistir-gxRqO",
+  "meb.gov.tr/haber/43004"
  ],
  "fails": {
   "MEB": 0,
@@ -1003,7 +1004,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-29",
-  "yeni": 16,
+  "yeni": 17,
   "video": 0,
   "ozet": 0,
   "hata": 0,
