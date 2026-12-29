@@ -979,15 +979,17 @@
   "meb.gov.tr/duyuru/42995",
   "https://www.yok.gov.tr/tr/news/2026da-yuksekogretimde-iz-birakan-gelismeler-3-a9Hk6",
   "https://www.yok.gov.tr/tr/announcements/olcme-secme-ve-yerlestirme-merkezi-baskanliginca-kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-sonucuna-gore-kurulumuz-kadrolarina-yerlesen-adaylarin-dikkatine-ulPxf",
-  "meb.gov.tr/haber/42996"
+  "meb.gov.tr/haber/42996",
+  "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar",
+  "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi"
  ],
  "fails": {
-  "MEB": 1,
+  "MEB": 0,
   "ÖDSGM": 0,
   "ÖSYM": 0,
-  "YÖK": 1,
+  "YÖK": 0,
   "Resmî Gazete": 0,
-  "MEB Duyuru": 1
+  "MEB Duyuru": 0
  },
  "seeded": [
   "MEB",
@@ -1000,7 +1002,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-29",
-  "yeni": 13,
+  "yeni": 15,
   "video": 0,
   "ozet": 0,
   "hata": 0,
