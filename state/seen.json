@@ -973,7 +973,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-4.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-5.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-6.htm",
-  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-7.pdf"
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-7.pdf",
+  "https://www.yok.gov.tr/tr/news/2026da-yuksekogretimde-iz-birakan-gelismeler-2-T1TTI"
  ],
  "fails": {
   "MEB": 0,
@@ -994,7 +995,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-29",
-  "yeni": 7,
+  "yeni": 8,
   "video": 0,
   "ozet": 0,
   "hata": 0,
