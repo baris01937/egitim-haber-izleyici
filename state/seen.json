@@ -1008,7 +1008,8 @@
   "meb.gov.tr/haber/43007",
   "meb.gov.tr/haber/43008",
   "meb.gov.tr/duyuru/43010",
-  "meb.gov.tr/haber/43013"
+  "meb.gov.tr/haber/43013",
+  "https://www.yok.gov.tr/tr/news/turk-yuksekogretiminin-verileri-tek-adreste-muU73"
  ],
  "fails": {
   "MEB": 0,
@@ -1029,7 +1030,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-30",
-  "yeni": 25,
+  "yeni": 26,
   "video": 0,
   "ozet": 0,
   "hata": 0,
