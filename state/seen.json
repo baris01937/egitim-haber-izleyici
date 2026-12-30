@@ -1004,13 +1004,14 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-15.pdf",
   "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714",
   "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar-2",
-  "https://www.yok.gov.tr/tr/news/2026da-yuksekogretimde-iz-birakan-gelismeler-4-ZO7fF"
+  "https://www.yok.gov.tr/tr/news/2026da-yuksekogretimde-iz-birakan-gelismeler-4-ZO7fF",
+  "meb.gov.tr/haber/43007"
  ],
  "fails": {
   "MEB": 0,
   "ÖDSGM": 0,
   "ÖSYM": 0,
-  "YÖK": 0,
+  "YÖK": 1,
   "Resmî Gazete": 0,
   "MEB Duyuru": 0
  },
@@ -1025,7 +1026,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-30",
-  "yeni": 21,
+  "yeni": 22,
   "video": 0,
   "ozet": 0,
   "hata": 0,
