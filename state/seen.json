@@ -1001,7 +1001,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-12.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-13.htm",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-14.htm",
-  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-15.pdf"
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-15.pdf",
+  "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714"
  ],
  "fails": {
   "MEB": 0,
@@ -1022,7 +1023,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-30",
-  "yeni": 18,
+  "yeni": 19,
   "video": 0,
   "ozet": 0,
   "hata": 0,
