@@ -1006,7 +1006,8 @@
   "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar-2",
   "https://www.yok.gov.tr/tr/news/2026da-yuksekogretimde-iz-birakan-gelismeler-4-ZO7fF",
   "meb.gov.tr/haber/43007",
-  "meb.gov.tr/haber/43008"
+  "meb.gov.tr/haber/43008",
+  "meb.gov.tr/duyuru/43010"
  ],
  "fails": {
   "MEB": 0,
@@ -1027,7 +1028,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-30",
-  "yeni": 23,
+  "yeni": 24,
   "video": 0,
   "ozet": 0,
   "hata": 0,
