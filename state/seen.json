@@ -1044,7 +1044,12 @@
   "meb.gov.tr/duyuru/43022",
   "odsgm.meb.gov.tr/icerik/1739",
   "odsgm.meb.gov.tr/icerik/1771",
-  "https://www.yok.gov.tr/tr/announcements/oncelikli-alanlardaki-doktora-programlarina-ogrenci-secilmesi-ve-bu-ogrencilerin-arastirma-gorevlisi-kadrolarina-atanmalarina-iliskin-duyuru-Aces2"
+  "https://www.yok.gov.tr/tr/announcements/oncelikli-alanlardaki-doktora-programlarina-ogrenci-secilmesi-ve-bu-ogrencilerin-arastirma-gorevlisi-kadrolarina-atanmalarina-iliskin-duyuru-Aces2",
+  "odsgm.meb.gov.tr/icerik/1812",
+  "odsgm.meb.gov.tr/icerik/1811",
+  "odsgm.meb.gov.tr/icerik/1810",
+  "odsgm.meb.gov.tr/icerik/1809",
+  "odsgm.meb.gov.tr/icerik/1808"
  ],
  "fails": {
   "MEB": 0,
@@ -1065,7 +1070,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-31",
-  "yeni": 35,
+  "yeni": 40,
   "video": 1,
   "ozet": 1,
   "hata": 0,
