@@ -1040,7 +1040,8 @@
   "meb.gov.tr/haber/43018",
   "https://www.yok.gov.tr/tr/announcements/yuksekogretim-kurulu-uzman-yardimcisi-alim-ilani-78bfg",
   "meb.gov.tr/haber/43020",
-  "meb.gov.tr/duyuru/43021"
+  "meb.gov.tr/duyuru/43021",
+  "meb.gov.tr/duyuru/43022"
  ],
  "fails": {
   "MEB": 0,
@@ -1061,7 +1062,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-31",
-  "yeni": 31,
+  "yeni": 32,
   "video": 0,
   "ozet": 1,
   "hata": 0,
