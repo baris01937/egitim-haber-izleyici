@@ -1035,7 +1035,8 @@
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-23.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-24.pdf",
   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-25.pdf",
-  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-26.pdf"
+  "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-26.pdf",
+  "https://www.yok.gov.tr/tr/news/lisansustu-egitimde-tek-platformdan-basvuru-donemi-7BQhn"
  ],
  "fails": {
   "MEB": 0,
@@ -1056,7 +1057,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2026-12-31",
-  "yeni": 26,
+  "yeni": 27,
   "video": 0,
   "ozet": 0,
   "hata": 0,
