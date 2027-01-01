@@ -1058,12 +1058,12 @@
   "odsgm.meb.gov.tr/icerik/1813"
  ],
  "fails": {
-  "MEB": 1,
+  "MEB": 0,
   "ÖDSGM": 0,
   "ÖSYM": 0,
   "YÖK": 0,
-  "Resmî Gazete": 119,
-  "MEB Duyuru": 1
+  "Resmî Gazete": 120,
+  "MEB Duyuru": 0
  },
  "seeded": [
   "MEB",
