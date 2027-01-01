@@ -1054,14 +1054,15 @@
   "https://www.osym.gov.tr/2026-yuksekogretim-kurumlarinin-oncelikli-alanlardaki-doktora-programlarina-ogrenci-secme-sinavi-2026-yok-ykds-sinava-giris-belgeleri-erisime-acildi",
   "https://www.osym.gov.tr/2026-tus-2-donem-ek-yerlestirme-tercihlerinin-alinmasi",
   "https://www.osym.gov.tr/2026-tus-2-donem-ek-tercih-islemleri-tercih-kilavuzu-ve-kontenjanlar-tablosu",
-  "https://www.osym.gov.tr/2026-kpss-ortaogretim-sinavi-sinav-sonuclari-aciklandi"
+  "https://www.osym.gov.tr/2026-kpss-ortaogretim-sinavi-sinav-sonuclari-aciklandi",
+  "odsgm.meb.gov.tr/icerik/1813"
  ],
  "fails": {
   "MEB": 0,
   "ÖDSGM": 0,
   "ÖSYM": 0,
   "YÖK": 0,
-  "Resmî Gazete": 80,
+  "Resmî Gazete": 81,
   "MEB Duyuru": 0
  },
  "seeded": [
@@ -1075,9 +1076,9 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2027-01-01",
-  "yeni": 5,
+  "yeni": 6,
   "video": 0,
-  "ozet": 1,
+  "ozet": 2,
   "hata": 0,
   "kaynak_hata": 2
  },
