@@ -1058,7 +1058,8 @@
   "odsgm.meb.gov.tr/icerik/1813",
   "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-1.htm",
   "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-2.pdf",
-  "meb.gov.tr/haber/43035"
+  "meb.gov.tr/haber/43035",
+  "meb.gov.tr/haber/43036"
  ],
  "fails": {
   "MEB": 0,
@@ -1079,7 +1080,7 @@
  "kuyruk": [],
  "istatistik": {
   "tarih": "2027-01-02",
-  "yeni": 3,
+  "yeni": 4,
   "video": 0,
   "ozet": 0,
   "hata": 0,
